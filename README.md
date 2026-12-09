@@ -1,4 +1,4 @@
-# Developer CVs — Trương Anh Phương
+# Developer CVs
 
 Repository lưu trữ template CV chuẩn và các phiên bản CV tùy biến theo từng vị trí / công ty ứng tuyển.
 
