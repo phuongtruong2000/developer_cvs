@@ -1,0 +1,273 @@
+@page {
+  size: A4;
+  margin: 16mm 17mm 18mm 17mm;
+
+  @bottom-left {
+    content: "Thuyết minh Dự án & Video Demo — POSEIDON";
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8pt;
+    color: #6b7280;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 6px;
+    vertical-align: top;
+    width: 100%;
+  }
+
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8pt;
+    color: #6b7280;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 6px;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Minimalist Technical Document Header */
+.doc-header {
+  padding: 2px 0 12px 0;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #111827;
+}
+
+.doc-title {
+  margin: 0;
+  font-size: 16.5pt;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 18px;
+}
+
+.section-heading {
+  margin: 0 0 9px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 10.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #111827;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 9px 0;
+  color: #374151;
+}
+
+p.indent {
+  text-indent: 24px;
+}
+
+ul {
+  margin: 6px 0 10px 0;
+  padding-left: 18px;
+  color: #374151;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+code {
+  font-family: Consolas, Menlo, monospace;
+  font-size: 8.8pt;
+  background: #f3f4f6;
+  color: #111827;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* Neutral note block (no yellow) */
+.note-box {
+  border-left: 3px solid #4b5563;
+  background: #f9fafb;
+  padding: 9px 12px;
+  margin: 10px 0 12px 0;
+  font-size: 9.4pt;
+  color: #374151;
+  break-inside: avoid;
+}
+
+/* Clean Monochrome Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #d1d5db;
+  font-size: 9.2pt;
+  margin-top: 8px;
+}
+
+.data-table th {
+  background: #f3f4f6;
+  color: #111827;
+  font-size: 8.4pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.data-table td {
+  padding: 7.5px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+  line-height: 1.52;
+  color: #374151;
+}
+
+.data-table tr {
+  break-inside: avoid;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.col-module {
+  width: 26%;
+  font-weight: 600;
+  color: #111827;
+}
+
+.col-status {
+  width: 17%;
+  white-space: nowrap;
+  color: #374151;
+}
+
+.col-time {
+  width: 16%;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.col-stage {
+  width: 23%;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Monochrome Flowchart */
+.flowchart-wrap {
+  border: 1px solid #d1d5db;
+  background: #fafafa;
+  padding: 12px 10px;
+  margin: 10px 0 12px 0;
+  border-radius: 4px;
+  break-inside: avoid;
+}
+
+.flowchart-title {
+  font-size: 8.6pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #374151;
+  margin: 0 0 10px 0;
+  text-align: center;
+}
+
+.flow-row {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.flow-step {
+  display: table-cell;
+  vertical-align: middle;
+  background: #ffffff;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  padding: 7px 6px;
+  text-align: center;
+  font-size: 8.3pt;
+  line-height: 1.38;
+  color: #1f2937;
+}
+
+.flow-step-title {
+  display: block;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.flow-arrow {
+  display: table-cell;
+  width: 22px;
+  vertical-align: middle;
+  text-align: center;
+  font-size: 11pt;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+/* Ideamap Figure */
+.figure-box {
+  border: 1px solid #d1d5db;
+  padding: 8px;
+  background: #ffffff;
+  margin: 10px 0 12px 0;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.figure-box img {
+  max-width: 100%;
+  max-height: 80mm;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  border: 1px solid #e5e7eb;
+}
+
+.figure-caption {
+  margin-top: 7px;
+  font-size: 8.5pt;
+  color: #4b5563;
+  text-align: center;
+}
+
+/* Summary Box */
+.summary-box {
+  border: 1px solid #d1d5db;
+  background: #fafafa;
+  padding: 10px 14px;
+  border-radius: 4px;
+  break-inside: avoid;
+}
+
+.summary-box ul {
+  margin: 2px 0 0 0;
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thuyết Minh Dự Án &amp; Video Demo — POSEIDON</title>
+  <link rel="stylesheet" href="../../template/presentation-styles.css" />
+</head>
+<body>
+  <header class="doc-header">
+    <h1 class="doc-title">Thuyết Minh Dự Án &amp; Video Demo: POSEIDON</h1>
+  </header>
+
+  <section class="section">
+    <h2 class="section-heading">1. Giới thiệu chung về Dự án POSEIDON &amp; Định hướng ứng tuyển</h2>
+    <p>
+      POSEIDON là dự án cá nhân (Self-Built &amp; R&amp;D) em tự khởi tạo và phát triển nhằm xây dựng một nền tảng tích hợp AI Agents, quản trị tác vụ trên Web Portal và tự động hóa quy trình đa kênh.
+    </p>
+    <p class="indent">
+      Bài toán ban đầu của POSEIDON tập trung vào tự động hóa trên nền tảng nội dung số (hiện mới hoàn thiện phần YouTube), có thể chưa trùng hoàn toàn với nghiệp vụ cụ thể của công ty (như báo cáo nội bộ Sale/Admin hay website bán hàng). Tuy nhiên, qua video demo này, em mong muốn thể hiện rõ quá trình thực tế em tự kiến trúc, xây dựng Web Portal quản trị, điều phối AI Agents/LLM (Gemini APIs, Semantic Kernel), tự động hóa trình duyệt và kiểm thử từng bước — những năng lực cốt lõi để phát triển hệ thống System Agents và Website nội bộ mà công ty đang tìm kiếm.
+    </p>
+    <div class="note-box">
+      <strong>Trạng thái thực tế:</strong> POSEIDON là dự án đang trong quá trình phát triển liên tục (443 commits trong năm 2026 trên GitHub cá nhân). Đến thời điểm hiện tại, em mới triển khai chạy thực tế được phân hệ YouTube Viewer tự động và nghiên cứu/xây dựng sẵn mã nguồn phần AI Comment với Gemini APIs; các phân hệ còn lại trong bản đồ ý tưởng đang ở giai đoạn thiết kế kiến trúc để mở rộng dần.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">2. Luồng xử lý (Flowchart) &amp; Kiến trúc định hướng mở rộng (POSEIDON)</h2>
+    <p>
+      Trước khi bắt tay vào code, em đã lên sơ đồ ý tưởng và luồng xử lý cho toàn bộ hệ sinh thái POSEIDON xoay quanh khối điều phối trung tâm CenterServices, tách biệt rõ giữa đầu vào, xử lý AI, lưu trữ, giám sát log và các kênh thực thi:
+    </p>
+
+    <div class="flowchart-wrap">
+      <div class="flowchart-title">Flowchart luồng xử lý chính của hệ thống</div>
+      <div class="flow-row">
+        <div class="flow-step">
+          <span class="flow-step-title">1. Đầu vào / Trigger</span>
+          Portal Admin, Telegram Chatbot (link / file) hoặc lịch chạy định kỳ
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step">
+          <span class="flow-step-title">2. Điều phối trung tâm</span>
+          CenterServices phân loại tác vụ &amp; lưu dữ liệu qua ResourceServices
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step">
+          <span class="flow-step-title">3. Xử lý AI &amp; Kiểm chứng</span>
+          Semantic Kernel / Gemini APIs / RAG phân tích &amp; sinh nội dung
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step">
+          <span class="flow-step-title">4. Thực thi trên kênh</span>
+          Selenium + GenLogin Titan chạy kịch bản trên Browser / Kênh
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step">
+          <span class="flow-step-title">5. Log &amp; Báo cáo</span>
+          LogServices ghi nhận lỗi, Histories &amp; AnalyzeReport tổng hợp
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-box">
+      <img src="poseidon-ideamap.jpg" alt="Bản đồ ý tưởng kiến trúc POSEIDON" />
+      <div class="figure-caption">Hình 1: Bản đồ ý tưởng kiến trúc mở rộng dự án POSEIDON</div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Phân hệ / Module</th>
+          <th>Trạng thái</th>
+          <th>Vai trò &amp; Định hướng trong hệ thống</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-module">YoutubeServices</td>
+          <td class="col-status">Đã làm (MVP)</td>
+          <td>Điều khiển trình duyệt tự động bằng Selenium kết hợp GenLogin Titan (Chromium) cho tác vụ YouTube Viewer; nghiên cứu AI Comment với Gemini APIs và RAG cơ bản.</td>
+        </tr>
+        <tr>
+          <td class="col-module">PortalServices</td>
+          <td class="col-status">Đang phát triển</td>
+          <td>Quản lý Posts, Accounts, Processes, Histories; cung cấp giao diện quản trị nội bộ để cấu hình tác vụ, theo dõi tiến trình và kiểm thử các luồng xử lý.</td>
+        </tr>
+        <tr>
+          <td class="col-module">AIEnginesServices</td>
+          <td class="col-status">Đang phát triển</td>
+          <td>Tạo lệnh cho AI Engines; phân tích, xử lý, thống kê, sinh nội dung; lưu trữ kết quả và gửi tới Portal hoặc Chatbot.</td>
+        </tr>
+        <tr>
+          <td class="col-module">CenterServices</td>
+          <td class="col-status">Kiến trúc mục tiêu</td>
+          <td>Khối điều phối trung tâm (Hub) kết nối các kênh đầu vào, AI Engine, lưu trữ và phân phối công việc xuống từng kênh thực thi.</td>
+        </tr>
+        <tr>
+          <td class="col-module">TelegramChatbot &amp; TelegramServices</td>
+          <td class="col-status">Ý tưởng mở rộng</td>
+          <td>Gồm TeleDetection (nhận link hoặc file trực tiếp), TeleStorages (lưu DB và FileServer) và TeleResponses (phản hồi kết quả nhận dạng nội dung từ AI).</td>
+        </tr>
+        <tr>
+          <td class="col-module">ResourceServices</td>
+          <td class="col-status">Ý tưởng mở rộng</td>
+          <td>Tách biệt DataServices (metadata trong Database) và FilesServices (lưu trữ tài nguyên media/file trên FileServers).</td>
+        </tr>
+        <tr>
+          <td class="col-module">AnalyzeReportServices</td>
+          <td class="col-status">Ý tưởng mở rộng</td>
+          <td>Gồm AnalyzeServices và ReportsServices dùng để thống kê, tổng hợp tình hình hoạt động và xuất báo cáo quản trị.</td>
+        </tr>
+        <tr>
+          <td class="col-module">LogServices &amp; CallServices</td>
+          <td class="col-status">Ý tưởng mở rộng</td>
+          <td>Ghi nhận tập trung logs, errors, events toàn hệ thống; tự động kiểm tra trạng thái Proxies, Profiles, Groups và gửi cảnh báo về Portal/Chatbot.</td>
+        </tr>
+        <tr>
+          <td class="col-module">FacebookAutoServices &amp; ForumServices</td>
+          <td class="col-status">Ý tưởng mở rộng</td>
+          <td>Mở rộng thêm các kênh đầu ra/đầu vào khác (Facebook Post/Comment, Forum hoặc Zalo OA, Website bán hàng) gắn qua CenterServices.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">3. Thuyết minh chi tiết theo từng mốc thời gian trong Video Demo (00:05 &ndash; 05:00)</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Mốc thời gian</th>
+          <th>Nội dung hiển thị</th>
+          <th>Thuyết minh chi tiết</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-time">00:05 &ndash; 00:40</td>
+          <td class="col-stage">GitHub cá nhân &amp; Tần suất commit</td>
+          <td>
+            Vì mã nguồn POSEIDON đang ở chế độ Private nên em không thể gửi trực tiếp link repository cho HR. Trong đoạn này, em giới thiệu trang GitHub cá nhân (<code>github.com/phuongtruong2000</code>) với lịch sử đóng góp liên tục — đạt 443 commits trong năm 2026 — thể hiện quá trình tự nghiên cứu, viết code và cải tiến dự án đều đặn.
+          </td>
+        </tr>
+        <tr>
+          <td class="col-time">00:40 &ndash; 01:15</td>
+          <td class="col-stage">Cấu trúc Project &amp; Công cụ phát triển</td>
+          <td>
+            Giới thiệu cơ bản cấu trúc thư mục dự án. Đồng thời giới thiệu quy trình làm việc hằng ngày sử dụng Antigravity IDE kết hợp cùng Gemini Assistants để hỗ trợ viết code, refactor và kiểm tra logic.
+          </td>
+        </tr>
+        <tr>
+          <td class="col-time">01:15 &ndash; 01:45</td>
+          <td class="col-stage">Trang Portal / Admin quản lý tác vụ</td>
+          <td>
+            Trình bày trang Portal / Admin dùng để quản lý các tác vụ và các test sites. Vì đang trong quá trình phát triển nên giao diện hiện ở version 2 với các tính năng cơ bản, chạy trên môi trường localhost để phục vụ mục đích demo và testing.
+          </td>
+        </tr>
+        <tr>
+          <td class="col-time">01:45 &ndash; 03:10</td>
+          <td class="col-stage">Demo tính năng YouTube Viewer tự động</td>
+          <td>
+            Thực hiện demo kết quả làm việc của tính năng YouTube Viewer. Toàn bộ thao tác trên trình duyệt đều được tự động hóa bằng Selenium kết hợp GenLogin Titan (nhân Chromium) để điều khiển profile:
+            <ul>
+              <li>Tự động mở phiên trình duyệt theo đúng profile cấu hình.</li>
+              <li>Tự động nhập liệu và tìm kiếm video theo kịch bản.</li>
+              <li>Tự động phát hiện các phần tử DOM và xử lý các popup phát sinh theo kịch bản định sẵn.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-time">03:10 &ndash; 05:00</td>
+          <td class="col-stage">Tính năng AI Comment (Gemini APIs)</td>
+          <td>
+            Giới thiệu tính năng bình luận tương tác tự động với nội dung sinh ra từ AI Agents sử dụng các cấu hình Gemini APIs. Vì tính năng này chưa được tích hợp vào luồng "YouTube Viewer With Unsigned" nên không thực hiện chạy trực tiếp được trong video; thay vào đó, em giới thiệu phần mã nguồn đã nghiên cứu và xây dựng sẵn từ trước.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">4. Tóm tắt Phần việc trực tiếp thực hiện, Kết quả &amp; Cách Kiểm thử</h2>
+    <div class="summary-box">
+      <ul>
+        <li><strong>Phần việc trực tiếp thực hiện:</strong> Lên bản đồ kiến trúc tổng thể (CenterServices), dựng Web Portal Admin quản lý tác vụ &amp; test sites, viết luồng điều khiển trình duyệt tự động bằng Selenium + GenLogin Titan (Chromium), và nghiên cứu tích hợp AI Agents / Gemini APIs / Semantic Kernel cho xử lý ngữ cảnh và bình luận.</li>
+        <li><strong>Kết quả đạt được:</strong> Hoàn thiện và chạy ổn định luồng YouTube Viewer tự động (nhập liệu, tìm kiếm video, nhận diện DOM, xử lý popup theo kịch bản), quản lý tác vụ qua Portal, và hoàn tất phần mã nguồn nghiên cứu cho module AI Comment.</li>
+        <li><strong>Cách kiểm thử đã áp dụng:</strong> Chạy kiểm thử từng kịch bản thao tác trên test sites và môi trường localhost; theo dõi hành vi trình duyệt thực tế khi gặp popup hoặc thay đổi DOM để tinh chỉnh selector và độ trễ; kiểm tra đầu ra của Gemini APIs trên dữ liệu mẫu trước khi tích hợp vào luồng tự động.</li>
+      </ul>
+    </div>
+  </section>
+</body>
+</html>
