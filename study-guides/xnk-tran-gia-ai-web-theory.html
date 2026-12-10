@@ -463,7 +463,8 @@
         <li><a href="#m5">5. Ôn Web, HTTP, Auth, JS/TS &amp; .NET/C# (Katsura + Inter-K)</a></li>
         <li><a href="#m6">6. Ôn Cơ sở dữ liệu (SQL, Index, Transaction, Backup) &amp; Redis</a></li>
         <li><a href="#m7">7. Git, Linux, Đọc Log, Docker &amp; Quy chuẩn Bàn giao</a></li>
-        <li><a href="#m8">8. 14 Câu hỏi Phỏng vấn Thực chiến (Bấm xem đáp án)</a></li>
+        <li><a href="#m8">8. Kiến trúc Poseidon / GenFa: Đã làm (YouTube + GenLogin) &amp; Lý thuyết Bản đồ Ideas</a></li>
+        <li><a href="#m9">9. 18 Câu hỏi Phỏng vấn Thực chiến (Bấm xem đáp án)</a></li>
       </ul>
     </div>
 
@@ -851,14 +852,116 @@ docker compose down               # Dừng &amp; xóa container (giữ nguyên V
       </div>
     </section>
 
-    <!-- MODULE 8 -->
+    <!-- MODULE 8: POSEIDON / GENFA IDEAS -->
     <section class="module" id="m8">
       <button type="button" class="module-header" onclick="toggleModule(this)">
         <div class="module-header-left">
-          <div class="module-tag">Phần 8 • Ôn Phỏng vấn trên Xe buýt</div>
-          <h2 class="module-title">8. 14 Câu hỏi Thực chiến (Chạm để xem gợi ý trả lời)</h2>
+          <div class="module-tag">Phần 8 • Bảo vệ Sơ đồ Ý tưởng Poseidon</div>
+          <h2 class="module-title">8. Kiến trúc Poseidon / GenFa: Đã làm &amp; Lý thuyết trình bày Bản đồ Ideas</h2>
         </div>
-        <span class="module-chevron">−</span>
+        <span class="module-chevron">+</span>
+      </button>
+      <div class="module-body">
+        <div class="callout callout-tip">
+          <strong>Nguyên tắc vàng khi trình bày:</strong> Luôn tách bạch rõ 2 lớp:
+          <br/>1) <strong>Phần đã chạy thực tế (MVP):</strong> Luồng YouTube + <code>Semantic Kernel</code> + RAG comment cơ bản + <code>GenLogin</code> mở profile &amp; tự xử lý hành động comment.
+          <br/>2) <strong>Kiến trúc mục tiêu (Target Architecture):</strong> Toàn bộ sơ đồ <code>CenterServices</code> / <code>TelegramServices</code> / <code>PortalServices</code> / <code>AnalyzeReportServices</code> / <code>LogServices</code> là bản thiết kế mở rộng để tách module rõ ràng, dễ tích hợp thêm kênh mới (như Telegram, Zalo, Web bán hàng).
+        </div>
+
+        <h3>8.1. GenLogin vs. n8n vs. Playwright (Cách giải thích cực thuyết phục)</h3>
+        <p>Khi nhà tuyển dụng hỏi <em>"Em chưa làm n8n nhiều nhưng có kinh nghiệm GenLogin thì liên quan gì?"</em>, bạn trình bày theo bảng tư duy dưới đây:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>GenLogin (Bạn đã làm)</th>
+                <th>n8n / Make (JD yêu cầu)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Điểm giống (Tư duy chung)</strong></td>
+                <td colspan="2">Đều là <strong>Visual Workflow Automation</strong> (kéo thả node: Trigger → Xử lý dữ liệu → Rẽ nhánh If/Else → Vòng lặp Loop → Bắt lỗi Retry), quản lý session/profile và chạy tự động theo lịch.</td>
+              </tr>
+              <tr>
+                <td><strong>Thế mạnh riêng</strong></td>
+                <td><strong>Browser RPA &amp; Anti-detect:</strong> Thao tác trực tiếp trên giao diện web (mở profile YouTube, click, gõ comment) ở những nơi <em>không có API</em> hoặc bị giới hạn bot.</td>
+                <td><strong>API / Webhook Orchestration:</strong> Nối các hệ thống qua REST API, JSON, Webhook, Database và Telegram/Zalo rất nhanh, nhẹ, không tốn RAM mở trình duyệt.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Chốt ý khi phỏng vấn:</strong> <em>"Vì đã quen tư duy kéo-thả workflow, rẽ nhánh và xử lý lỗi ở GenLogin cộng với biết gọi REST API/JSON bằng code, nên khi chuyển sang n8n chỉ cần làm quen bộ node Webhook/HTTP Request là bắt nhịp được ngay."</em></p>
+
+        <h3>8.2. Phần đã làm thực tế: YouTube + Semantic Kernel + RAG Comment</h3>
+        <p>Để nói về phần YouTube bạn đã làm nghe thật chuyên nghiệp và sát kỹ thuật:</p>
+        <ul>
+          <li><strong>Semantic Kernel (SK):</strong> Đóng vai trò <em>AI Orchestrator</em> tách bạch giữa <strong>Prompt Template</strong>, <strong>Plugins/Functions</strong> (hàm lấy comment, ghi DB, gọi hành động) và <strong>AI Connectors</strong> (OpenAI/Gemini) — nhờ vậy khi đổi model không phải đập code viết lại.</li>
+          <li><strong>RAG trên Comment YouTube hoạt động sao?</strong>
+            <ol>
+              <li>Thu thập ngữ cảnh (mô tả video, FAQ sản phẩm/kênh, các comment mẫu/lịch sử) → chunk &amp; embed lưu vào Vector Store.</li>
+              <li>Khi có comment mới → truy xuất các đoạn ngữ cảnh phù hợp nhất → đưa vào Semantic Kernel để LLM hiểu đúng ý định (hỏi giá, khen, spam, chê) và sinh phản hồi tự nhiên hoặc quyết định hành động.</li>
+              <li><code>GenLogin</code> mở đúng browser profile đang giữ phiên đăng nhập để thực thi hành động comment trên giao diện thực tế.</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>8.3. Lý thuyết trả lời cho TỪNG KHỐI trong Bản đồ Ideas (Nếu bị hỏi sâu)</h3>
+
+        <h4>1) CenterServices (Khối điều phối trung tâm — Hub)</h4>
+        <ul>
+          <li><strong>Vì sao có CenterServices?</strong> Áp dụng <em>Hub-and-Spoke / Orchestrator Pattern</em> để tránh các service gọi chéo nhau rối rắm (<em>loose coupling</em>).</li>
+          <li><strong>Định hướng triển khai:</strong> Là một Backend API/Worker trung tâm nhận lệnh/sự kiện từ các đầu vào (Telegram, Forum, Schedule), điều phối sang <code>AIEnginesServices</code> hoặc <code>ResourceServices</code>, rồi đẩy task sang các kênh đầu ra (YouTube, Facebook, Portal) thông qua hàng đợi (Queue/DB job table) để không bị nghẽn khi nhiều yêu cầu tới cùng lúc.</li>
+        </ul>
+
+        <h4>2) TelegramChatbot &amp; TelegramServices (TeleDetection → TeleStorages → TeleResponses)</h4>
+        <ul>
+          <li><strong>TeleDetection (Phân loại đầu vào):</strong> Dùng Webhook nhận JSON từ Telegram. Kiểm tra xem tin nhắn chứa <code>entities/url</code> (Chatbox link) hay chứa <code>photo/video/document</code> (Chatbox direct). Nếu là link thì gọi scraper/headless browser hoặc API để bóc tách ảnh, video, text thành resource chuẩn hóa.</li>
+          <li><strong>TeleStorages (Lưu trữ 2 tầng):</strong> Với file trực tiếp, dùng <code>file_id</code> gọi Telegram API <code>getFile</code> tải file nhị phân lưu xuống <strong>FileServers / Object Storage</strong> (<code>FilesServices</code>), còn metadata (người gửi, loại resource, đường dẫn file, timestamp) lưu vào <strong>Database</strong> (<code>DataServices</code>). <em>Tuyệt đối không nhét file video/ảnh nặng thẳng vào SQL DB!</em></li>
+          <li><strong>TeleResponses (Phản hồi kiểm chứng):</strong> Sau khi <code>AIEnginesServices</code> phân tích xong, trả về trạng thái rõ ràng: đọc được nội dung hay không (<code>success / unsupported / failed</code>) kèm bản tóm tắt gửi ngược lại <code>Chatbox response</code>.</li>
+        </ul>
+
+        <h4>3) AIEnginesServices &amp; PortalServices (Duyệt trước khi xuất bản)</h4>
+        <ul>
+          <li><strong>AIEnginesServices:</strong> Nhận resource đã chuẩn hóa → chạy prompt phân tích, thống kê, sinh nội dung (trả về JSON chuẩn) → lưu kết quả vào DB → phát lệnh sang <code>PortalServices</code> hoặc Telegram.</li>
+          <li><strong>PortalServices (Posts, Accounts, Processes, Histories):</strong>
+            <ul>
+              <li><code>AccountsServices</code>: Quản lý tài khoản kênh, token/cookie/profile (mã hóa thông tin nhạy cảm).</li>
+              <li><code>PostsServices</code>: Lưu bản nháp nội dung để quản lý/admin xem và sửa trên web Portal (Human-in-the-Loop).</li>
+              <li><code>ProcessesServices</code>: Hàng đợi công việc (<code>Pending → Approved → Running → Done/Failed</code>) để tránh gửi trùng hoặc chạy khi chưa duyệt.</li>
+              <li><code>HistoriesServices</code>: Lưu toàn bộ lịch sử đã chạy + link kết quả (<code>link video / link bài post</code>) để làm nguồn dữ liệu cho báo cáo.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4>4) LogServices &amp; CallServices / Health-Check (Proxies, Profiles, Groups)</h4>
+        <ul>
+          <li><strong>LogServices (Observability):</strong> Thiết kế theo <strong>Structured Logging</strong> (lưu JSON gồm <code>trace_id</code>, <code>service_name</code>, <code>process_id</code>, <code>level</code>, <code>message</code>, <code>stack_trace</code>). Nhờ có <code>trace_id</code> xuyên suốt từ lúc Telegram nhận link → AI xử lý → Channel chạy, khi lỗi ở bước cuối chỉ cần search 1 ID là ra toàn bộ đường đi của request!</li>
+          <li><strong>Health-Check Services (Check Proxies / Profiles / Groups):</strong> Áp dụng <strong>Watchdog / Pre-flight Check Pattern</strong> chạy theo lịch (Cron):
+            <ul>
+              <li>Định kỳ ping kiểm tra Proxy còn sống/chậm không, kiểm tra Profile/Account còn đăng nhập hay bị checkpoint không.</li>
+              <li>Cập nhật trạng thái <code>Active / Dead / Warning</code> vào DB để <code>ProcessesServices</code> né các profile lỗi ra.</li>
+              <li>Nếu phát hiện account chết hoặc lỗi nghiêm trọng → tự động đẩy cảnh báo về <strong>Portal / Telegram Chatbot</strong> ngay để người vận hành xử lý kịp thời.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4>5) AnalyzeReportServices (AnalyzeServices &amp; ReportsServices)</h4>
+        <ul>
+          <li><strong>Cách làm chuẩn (tránh AI bịa số liệu):</strong> Tầng <code>AnalyzeServices</code> dùng SQL Query tổng hợp số liệu từ <code>HistoriesServices</code> và <code>LogServices</code> (bao nhiêu job thành công, bao nhiêu lỗi, tỷ lệ hoàn thành theo ngày/tuần) → sau đó mới đưa bảng số liệu thật này cho <code>ReportsServices</code> kết hợp LLM viết báo cáo nhận xét &amp; trình duyệt trước khi gửi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 9 -->
+    <section class="module" id="m9">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">Phần 9 • Ôn Phỏng vấn trên Xe buýt</div>
+          <h2 class="module-title">9. 18 Câu hỏi Thực chiến (Chạm để xem gợi ý trả lời)</h2>
+        </div>
+        <span class="module-chevron">+</span>
       </button>
       <div class="module-body">
         <p>Chạm vào từng câu hỏi để tự kiểm tra kiến thức trước khi xem đáp án.</p>
@@ -931,6 +1034,26 @@ docker compose down               # Dừng &amp; xóa container (giữ nguyên V
         <div class="qa-item">
           <button type="button" class="qa-q" onclick="toggleQA(this)">14. Bạn vừa phát hiện commit mới đẩy lên nhánh chung làm hỏng tính năng cũ, xử lý Git sao cho an toàn?</button>
           <div class="qa-a">Dùng <code>git revert &lt;commit-hash&gt;</code> để tạo một commit mới đảo ngược thay đổi đó mà không làm lệch lịch sử Git của các thành viên khác (tránh dùng <code>git reset --hard</code> + force push trên nhánh chung).</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">15. Trong Poseidon em mới làm phần YouTube + GenLogin + Semantic Kernel, vậy cơ sở nào để làm được Telegram / n8n / Portal của công ty?</button>
+          <div class="qa-a">Nói thẳng thật và tự tin: Phần YouTube là bản MVP đã chạy thực tế (tự động hóa trình duyệt bằng GenLogin + RAG comment với Semantic Kernel). Tư duy xây luồng node ở GenLogin tương đồng với n8n (Trigger → Data → Condition → Loop → Error Handling), còn phần Telegram/Portal/Log trong bản đồ kiến trúc là bản thiết kế mở rộng dựa trên kinh nghiệm làm API/DB/Web thực tế ở Katsura và Inter-K.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">16. Trong sơ đồ Poseidon, tại sao em tách ResourceServices thành DataServices và FilesServices riêng?</button>
+          <div class="qa-a">Vì file media (ảnh, video, tài liệu) dung lượng lớn nếu lưu trực tiếp vào SQL Database (BLOB) sẽ làm DB phình to, query chậm và backup cực kỳ nặng nề. Tách riêng <code>FilesServices</code> lưu file vật lý lên ổ đĩa/Object Storage, còn <code>DataServices</code> chỉ lưu metadata và đường dẫn file trong SQL giúp hệ thống nhanh và dễ sao lưu hơn.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">17. Nếu nhiều người gửi 50 link cùng lúc vào TelegramChatbot, làm sao CenterServices không bị quá tải hoặc mất yêu cầu?</button>
+          <div class="qa-a">Telegram Webhook nhận request, lưu job vào bảng hàng đợi (<code>ProcessesServices</code> với trạng thái <code>Pending</code>) hoặc Redis Queue rồi trả <code>200 OK</code> ngay lập tức. Các worker phía sau (<code>AIEnginesServices</code>, xử lý link) sẽ lấy từng job ra chạy theo giới hạn đồng thời (concurrency limit) để tránh nghẽn RAM hoặc dính Rate Limit 429 của AI API.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">18. Vì sao trong sơ đồ có nhánh riêng chuyên Check Proxies / Profiles rồi báo về Chatbot?</button>
+          <div class="qa-a">Đó là mô hình <strong>Health-Check / Watchdog định kỳ</strong>: trước khi cho hệ thống tự động chạy hàng loạt, phải kiểm tra tài nguyên (profile, proxy, token) còn hoạt động hay đã hết hạn. Nếu chết thì đánh dấu ngừng sử dụng ngay và bắn cảnh báo qua Telegram để người vận hành xử lý, tránh việc hệ thống chạy lỗi hàng loạt rồi mới phát hiện.</div>
         </div>
       </div>
     </section>
