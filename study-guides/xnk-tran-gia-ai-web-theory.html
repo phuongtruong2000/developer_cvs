@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Ôn Tập Lý Thuyết — AI &amp; Fullstack Web (Bus Edition)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #f1f5f9;
+      --inline-code-text: #0f172a;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --accent: #38bdf8;
+      --accent-soft: #0c4a6e;
+      --green: #34d399;
+      --green-soft: #064e3b;
+      --amber: #fbbf24;
+      --amber-soft: #451a03;
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #1e293b;
+      --inline-code-text: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(2, 132, 199, 0.15);
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+      padding-right: 8px;
+    }
+
+    .topbar-actions {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .progress-bar-wrap {
+      height: 3px;
+      background: var(--border);
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 101;
+    }
+
+    .progress-bar-fill {
+      height: 3px;
+      background: var(--accent);
+      width: 0%;
+    }
+
+    /* Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 12px 48px 12px;
+    }
+
+    .intro-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .intro-card h1 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    .intro-card p {
+      margin: 0 0 8px 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-right: 5px;
+      margin-bottom: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Quick TOC */
+    .toc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 8px 0;
+    }
+
+    .toc-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .toc-list li {
+      margin-bottom: 6px;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    /* Accordion Modules */
+    .module {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .module-header {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: none;
+      padding: 14px;
+      cursor: pointer;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      color: var(--text);
+    }
+
+    .module-header-left {
+      padding-right: 10px;
+    }
+
+    .module-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .module-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .module-chevron {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .module-body {
+      display: none;
+      padding: 0 14px 16px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .module.open .module-body {
+      display: block;
+    }
+
+    .module.open .module-chevron {
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 15.5px;
+      color: var(--accent);
+      margin: 16px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    h4 {
+      font-size: 14.5px;
+      margin: 12px 0 4px 0;
+      color: var(--text);
+    }
+
+    p {
+      margin: 6px 0 10px 0;
+      font-size: 15px;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 14.8px;
+    }
+
+    code {
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 13px;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-text);
+      padding: 1px 5px;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 11px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 12.8px;
+      line-height: 1.5;
+      margin: 8px 0 12px 0;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      word-break: normal;
+    }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+      font-size: 14.2px;
+    }
+
+    .callout-warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout-tip {
+      border-left-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    /* Simple mobile comparison blocks instead of wide tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 8px 0 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 440px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Flashcards for Q&A */
+    .qa-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .qa-q {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: none;
+      padding: 11px 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .qa-a {
+      display: none;
+      padding: 10px 12px;
+      font-size: 14.3px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .qa-item.open .qa-a {
+      display: block;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+  <div class="topbar">
+    <div class="topbar-title">Ôn Lý Thuyết — Bus Mode</div>
+    <div class="topbar-actions">
+      <button type="button" class="btn" id="toggleAllBtn">Mở hết</button>
+      <button type="button" class="btn btn-primary" id="themeBtn">Nền tối</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="intro-card">
+      <h1>Sổ Tay Lý Thuyết: AI Automation &amp; Fullstack Web</h1>
+      <p>
+        Tổng hợp đầy đủ lý thuyết <strong>theo JD XNK Trần Gia</strong> + <strong>ôn lại kiến thức nền tảng từ kinh nghiệm trong CV</strong> (Poseidon, Katsura, Inter-K) để bạn đọc nhanh trên iPhone 6 khi đi xe buýt, tối về nhà chỉ việc mở máy lên thực hành <code>n8n</code> và <code>OpenClaw</code>.
+      </p>
+      <span class="badge">Offline 100%</span>
+      <span class="badge badge-green">Chuẩn iPhone 6</span>
+      <span class="badge badge-amber">Có Q&amp;A Phỏng vấn</span>
+    </div>
+
+    <div class="toc-card">
+      <div class="toc-title">Mục lục nhanh (Chạm để nhảy tới)</div>
+      <ul class="toc-list">
+        <li><a href="#m1">1. AI Agents, LLM, Structured JSON &amp; RAG (Theo Poseidon + JD)</a></li>
+        <li><a href="#m2">2. Workflow Automation (n8n), API, Webhook &amp; Telegram/Zalo</a></li>
+        <li><a href="#m3">3. OpenClaw, Scheduled Agents (Cron) &amp; Human-in-the-Loop</a></li>
+        <li><a href="#m4">4. AI-Assisted Coding &amp; Tự động hóa Kiểm thử Web (Playwright)</a></li>
+        <li><a href="#m5">5. Ôn Web, HTTP, Auth, JS/TS &amp; .NET/C# (Katsura + Inter-K)</a></li>
+        <li><a href="#m6">6. Ôn Cơ sở dữ liệu (SQL, Index, Transaction, Backup) &amp; Redis</a></li>
+        <li><a href="#m7">7. Git, Linux, Đọc Log, Docker &amp; Quy chuẩn Bàn giao</a></li>
+        <li><a href="#m8">8. 14 Câu hỏi Phỏng vấn Thực chiến (Bấm xem đáp án)</a></li>
+      </ul>
+    </div>
+
+    <!-- MODULE 1 -->
+    <section class="module open" id="m1">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">Phần 1 • Core AI &amp; Poseidon</div>
+          <h2 class="module-title">1. AI Agents, LLM, Structured Output &amp; RAG</h2>
+        </div>
+        <span class="module-chevron">−</span>
+      </button>
+      <div class="module-body">
+        <h3>1.1. LLM hoạt động thực chất như thế nào?</h3>
+        <ul>
+          <li><strong>Token &amp; Context Window:</strong> LLM không đọc từng chữ cái mà cắt văn bản thành <em>tokens</em> (~3–4 ký tự tiếng Anh hoặc ~1–2 token/chữ tiếng Việt). Toàn bộ System Prompt + lịch sử chat + dữ liệu RAG + kết quả Tool + câu trả lời đều nằm chung trong <strong>Context Window</strong>. Nếu nhồi quá nhiều log/dữ liệu thô → tràn context hoặc model "quên" phần giữa (<em>Lost in the Middle</em>).</li>
+          <li><strong>Temperature (0.0 – 2.0):</strong> Độ sáng tạo/ngẫu nhiên.
+            <ul>
+              <li><code>0.0 – 0.2</code>: Bắt buộc dùng cho Agent gọi Tool, trích xuất JSON, tổng hợp số liệu báo cáo Sale/Admin (cần chính xác, ít bịa).</li>
+              <li><code>0.7 – 0.9</code>: Dùng viết nội dung marketing, caption social media.</li>
+            </ul>
+          </li>
+          <li><strong>Phân biệt 3 vai trò Message:</strong>
+            <ul>
+              <li><code>System</code>: Luật chơi, vai trò, ràng buộc định dạng (VD: "Chỉ dựa vào dữ liệu được cung cấp, không đoán số liệu").</li>
+              <li><code>User</code>: Yêu cầu hoặc dữ liệu đầu vào cụ thể.</li>
+              <li><code>Assistant</code>: Phản hồi của model (hoặc yêu cầu gọi tool).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>1.2. Structured Output (JSON Schema) — Sống còn cho Workflow</h3>
+        <p>Khi nối LLM vào <code>n8n</code> hoặc backend C#/JS, nếu LLM trả về văn xuôi kiểu <em>"Dạ đây là báo cáo của anh: ..."</em> thì code sẽ crash khi parse JSON.</p>
+        <ul>
+          <li><strong>JSON Mode / Structured Outputs:</strong> Ép API của OpenAI/Gemini tuân thủ đúng JSON Schema định nghĩa sẵn (VD: <code>{ "status": "fail", "bugs": [...] }</code>).</li>
+          <li><strong>Validation tầng Code:</strong> Luôn kiểm tra lại dữ liệu LLM trả về bằng schema validator (như <code>Zod</code> bên JS/TS hoặc model binding / FluentValidation bên .NET) trước khi ghi DB hay gửi Telegram.</li>
+        </ul>
+
+        <h3>1.3. AI Agent &amp; Tool Calling (ReAct Pattern)</h3>
+        <p>Khác với Chatbot hỏi-đáp đơn thuần, <strong>AI Agent = LLM + Memory + Tools + Planning Loop</strong>.</p>
+        <p>Vòng lặp kinh điển là <strong>ReAct (Reason + Act)</strong>:</p>
+        <ol>
+          <li><strong>Thought:</strong> LLM đọc yêu cầu ("Tổng hợp doanh thu hôm nay cho Sale"), nhận ra mình chưa có số liệu.</li>
+          <li><strong>Action (Tool Call):</strong> LLM trả về yêu cầu gọi tool <code>get_daily_sales(date="2026-12-10")</code> — lưu ý <em>LLM không tự chạy hàm</em>, mà hệ thống code/n8n của mình thực thi hàm đó!</li>
+          <li><strong>Observation:</strong> Code chạy query DB hoặc gọi API, trả JSON kết quả lại cho LLM.</li>
+          <li><strong>Final Answer:</strong> LLM đọc JSON thật, tổng hợp thành báo cáo hoàn chỉnh.</li>
+        </ol>
+        <div class="callout callout-warn">
+          <strong>Bẫy hay gặp:</strong> Agent bị lặp vô tận (gọi tool mãi không dừng). Luôn đặt <code>max_iterations</code> (VD: tối đa 5–8 bước) và timeout cho mỗi lần gọi tool.
+        </div>
+
+        <h3>1.4. RAG (Retrieval-Augmented Generation) từ gốc</h3>
+        <p><strong>Tại sao cần RAG thay vì Fine-tune?</strong> Fine-tune dạy model <em>cách nói/văn phong</em>, rất đắt và khó cập nhật dữ liệu mới hằng ngày (giá sản phẩm, tồn kho, lịch sử chat khách). RAG giữ model cố định và bơm đúng đoạn kiến thức liên quan vào Prompt lúc chạy.</p>
+        <ul>
+          <li><strong>Bước 1 — Ingestion (Nạp dữ liệu):</strong> Tài liệu → làm sạch → cắt nhỏ (<strong>Chunking</strong>, thường 300–800 tokens, có <em>Overlap</em> 10–15% để không đứt ý) → qua <strong>Embedding Model</strong> biến thành vector số → lưu vào <strong>Vector DB</strong> (Pinecone, Qdrant, hoặc pgvector).</li>
+          <li><strong>Bước 2 — Retrieval (Truy xuất):</strong> Câu hỏi user → biến thành vector → tìm Top-K đoạn văn gần nhất bằng <strong>Cosine Similarity</strong>.</li>
+          <li><strong>Hybrid Search &amp; Rerank:</strong> Tìm vector hay trượt với <em>mã sản phẩm, tên riêng, mã đơn</em> (VD: <code>SKU-9921</code>). Kết hợp <strong>BM25 (tìm từ khóa chính xác) + Vector Search</strong> rồi dùng <strong>Reranker</strong> chấm điểm lại sẽ tăng độ chuẩn lên rất nhiều.</li>
+          <li><strong>Chống Hallucination (Bịa đặt):</strong> Bắt buộc đặt ngưỡng điểm tương đồng (similarity threshold); nếu không tìm thấy đoạn nào đạt ngưỡng → bắt Agent trả lời *"Không tìm thấy thông tin trong dữ liệu"* thay vì tự đoán.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 2 -->
+    <section class="module" id="m2">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">Phần 2 • Trọng tâm JD</div>
+          <h2 class="module-title">2. Workflow Automation (n8n), API, Webhook &amp; Telegram/Zalo</h2>
+        </div>
+        <span class="module-chevron">−</span>
+      </button>
+      <div class="module-body">
+        <h3>2.1. Webhook vs. Polling vs. Schedule (Cron)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cơ chế</th>
+                <th>Cách hoạt động</th>
+                <th>Khi nào dùng?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Webhook (Push)</strong></td>
+                <td>Hệ thống ngoài (Telegram, web bán hàng) chủ động bắn <code>HTTP POST</code> vào URL của bạn ngay khi có sự kiện.</td>
+                <td>Chatbot CSKH, nhận đơn mới tức thì, nút bấm duyệt từ Telegram.</td>
+              </tr>
+              <tr>
+                <td><strong>Polling (Pull)</strong></td>
+                <td>Hệ thống của bạn cứ 1–5 phút lại hỏi API kia <em>"Có gì mới không?"</em></td>
+                <td>Hệ thống cũ không hỗ trợ webhook. Nhược điểm: tốn request, có độ trễ.</td>
+              </tr>
+              <tr>
+                <td><strong>Schedule / Cron</strong></td>
+                <td>Chạy đúng khung giờ cố định (8:00 sáng, 17:30 chiều).</td>
+                <td>AI Agent tổng hợp báo cáo Sale/Admin, backup dữ liệu định kỳ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.2. Những bẫy thực tế khi làm Webhook</h3>
+        <ul>
+          <li><strong>Yêu cầu HTTPS:</strong> Telegram và Zalo không chấp nhận <code>http://localhost:5678</code>. Khi dev local phải dùng tunnel (<code>ngrok</code>, Cloudflare Tunnel) có HTTPS; khi deploy thật phải có SSL (Nginx + Let's Encrypt / Cloudflare).</li>
+          <li><strong>Timeout &amp; Retry Storm:</strong> Telegram/Zalo chờ server bạn trả <code>200 OK</code> trong vài giây. Nếu workflow AI xử lý mất 15 giây mà chưa trả <code>200 OK</code> → bên gửi tưởng lỗi và gửi lại request y hệt → Agent chạy 3–5 lần, spam khách hàng!
+            <br/><em>Cách xử lý chuẩn:</em> Nhận Webhook → trả <code>200 OK</code> ngay lập tức → đẩy job vào hàng đợi hoặc chạy nhánh xử lý nền bất đồng bộ.</li>
+          <li><strong>Idempotency (Tính lũy đẳng):</strong> Lưu <code>update_id</code> / <code>message_id</code> / <code>order_id</code> đã xử lý vào DB hoặc Redis. Nếu webhook bắn trùng ID cũ thì bỏ qua ngay.</li>
+          <li><strong>Bảo mật Webhook:</strong> Luôn kiểm tra Secret Header (VD: <code>X-Telegram-Bot-Api-Secret-Token</code> hoặc HMAC signature của Zalo) để người lạ không giả mạo request gọi thẳng vào URL webhook.</li>
+        </ul>
+
+        <h3>2.3. Kiến trúc n8n &amp; Xử lý dữ liệu JSON</h3>
+        <ul>
+          <li><strong>Item &amp; Array trong n8n:</strong> Mọi node trong n8n truyền cho nhau một mảng các <em>items</em> (mỗi item có dạng <code>{ json: { ... } }</code>). Nếu 1 node nhận vào 10 items, node tiếp theo mặc định sẽ chạy <strong>10 lần</strong> (tự động loop). Đây là điểm rất hay nhầm khi chuyển từ code thuần sang n8n!</li>
+          <li><strong>Biểu thức (Expression):</strong> Truy xuất dữ liệu node hiện tại bằng <code>{{ $json.ten_field }}</code>, hoặc lấy từ node trước đó bằng <code>{{ $('Ten Node').item.json.field }}</code>.</li>
+          <li><strong>Pagination khi kéo API:</strong> Khi lấy đơn hàng/khách hàng từ hệ thống XNK hoặc bán hàng, API thường phân trang (<code>page=1&amp;limit=50</code> hoặc <code>next_cursor</code>). Phải biết cấu hình phân trang trong HTTP Request node hoặc loop cho đến khi hết trang.</li>
+          <li><strong>Error Workflow:</strong> Trong n8n luôn gắn một <em>Error Workflow</em> dùng node <code>Error Trigger</code>: bất kỳ workflow nào chạy nền bị crash → tự động gửi tên workflow + message lỗi + link execution về nhóm Telegram Team AI.</li>
+        </ul>
+
+        <h3>2.4. Tích hợp Telegram &amp; Zalo OA</h3>
+        <ul>
+          <li><strong>Telegram Bot:</strong> Tạo qua <code>@BotFather</code> lấy Token. Để làm luồng <em>"trình quản lý xem và chỉnh sửa trước khi gửi"</em>, dùng <code>InlineKeyboardMarkup</code> gắn 2 nút có <code>callback_data</code> (VD: <code>approve_report_123</code>, <code>reject_report_123</code>). Khi quản lý bấm nút, Telegram gửi <code>callback_query</code> về Webhook → nhớ gọi <code>answerCallbackQuery</code> để tắt biểu tượng loading trên nút!</li>
+          <li><strong>Zalo OA:</strong> Dùng OAuth2 với <strong>Access Token</strong> (hết hạn ngắn, thường vài giờ) và <strong>Refresh Token</strong> (lưu lại mỗi lần refresh vì refresh token mới thay token cũ). Cần lưu token vào DB/Redis chứ không hardcode!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 3 -->
+    <section class="module" id="m3">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">Phần 3 • Điểm cộng lớn trong JD</div>
+          <h2 class="module-title">3. OpenClaw, Scheduled Agents &amp; Human-in-the-Loop</h2>
+        </div>
+        <span class="module-chevron">−</span>
+      </button>
+      <div class="module-body">
+        <h3>3.1. OpenClaw là gì &amp; khác gì n8n?</h3>
+        <p><strong>n8n</strong> mạnh về luồng nghiệp vụ cố định (<em>deterministic workflow</em>: bước A → B → C rõ ràng). <strong>OpenClaw</strong> là một nền tảng chạy <strong>Autonomous AI Agent</strong> đa kênh (WhatsApp, Telegram, Discord, Slack...) có Gateway riêng, bộ nhớ dài hạn và hệ thống Skills/Tools.</p>
+        <ul>
+          <li><strong>Gateway Architecture:</strong> Một tiến trình trung tâm nhận tin nhắn từ các kênh chat, định tuyến vào đúng session của Agent, quản lý quyền thực thi tool và trả phản hồi về đúng kênh.</li>
+          <li><strong>Skills &amp; Tools (ClawHub):</strong> Skill là các gói hướng dẫn + công cụ giúp Agent làm việc cụ thể (đọc mail, tra cứu web, chạy lệnh, gọi API nội bộ).</li>
+          <li><strong>So sánh với Poseidon của bạn:</strong> Trong Poseidon, bạn tự code tầng điều phối bằng C# / Semantic Kernel; còn OpenClaw đóng gói sẵn tầng Gateway, Memory, Channel adapter và Cron scheduler. Kiến thức tư duy hoàn toàn giống nhau!</li>
+        </ul>
+
+        <h3>3.2. Lý thuyết Scheduled AI Agents (Cron)</h3>
+        <p>Cú pháp Cron 5 trường chuẩn: <code>phút  giờ  ngày  tháng  thứ</code></p>
+        <pre><code># Ví dụ:
+0 8 * * 1-5    # 8:00 sáng, từ Thứ 2 đến Thứ 6
+*/15 * * * *   # Mỗi 15 phút chạy 1 lần
+30 17 * * 1-6  # 17:30 chiều, Thứ 2 đến Thứ 7</code></pre>
+        <p><strong>4 lỗi kinh điển khi chạy Agent theo lịch:</strong></p>
+        <ol>
+          <li><strong>Lệch múi giờ (Timezone):</strong> Server Linux / Docker mặc định thường chạy <code>UTC</code> (chậm hơn Việt Nam 7 tiếng). Chỉnh <code>TZ=Asia/Ho_Chi_Minh</code> hoặc đổi giờ cron sang UTC nếu không agent 8h sáng sẽ chạy lúc 3h chiều!</li>
+          <li><strong>Chồng chéo lần chạy (Overlap):</strong> Job mỗi 5 phút chạy 1 lần, nhưng hôm đó API chậm khiến job chạy mất 7 phút → 2 tiến trình chạy đè lên nhau. Cần cơ chế lock (Redis lock / flag trong DB).</li>
+          <li><strong>Silent Failure:</strong> Cron chết âm thầm không ai biết. Phải có log + thông báo nếu job không hoàn tất hoặc trả về 0 bản ghi bất thường.</li>
+          <li><strong>Chi phí Token tăng vọt:</strong> Agent tự chạy theo lịch nếu bị loop hoặc nhồi nguyên bảng DB 5.000 dòng vào prompt mỗi tiếng sẽ đốt sạch quota API. Luôn tổng hợp/lọc bằng SQL trước khi đưa cho LLM!</li>
+        </ol>
+
+        <h3>3.3. Thiết kế luồng Human-in-the-Loop (HITL)</h3>
+        <p>JD có câu rất rõ: <em>"Xây dựng luồng lấy dữ liệu, tổng hợp, trình quản lý xem và chỉnh sửa trước khi gửi"</em>.</p>
+        <p>Mô hình chuẩn gồm 4 trạng thái lưu trong DB (State Machine):</p>
+        <ul>
+          <li><code>DRAFT</code>: Agent kéo dữ liệu, tổng hợp xong bản nháp → lưu DB với ID duy nhất (VD: <code>RPT-20261210</code>).</li>
+          <li><code>PENDING_APPROVAL</code>: Gửi bản nháp cho Quản lý kèm nút <strong>Duyệt gửi</strong> / <strong>Sửa nội dung</strong> / <strong>Hủy</strong>.</li>
+          <li><code>EDITED / APPROVED</code>: Quản lý phản hồi chỉnh sửa hoặc bấm duyệt → cập nhật trạng thái (chỉ cho phép chuyển từ <code>PENDING_APPROVAL</code> sang <code>APPROVED</code> 1 lần duy nhất để tránh bấm đúp gửi 2 lần).</li>
+          <li><code>SENT</code>: Thực sự bắn báo cáo sang kênh Sale/Admin và ghi log người duyệt + giờ gửi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 4 -->
+    <section class="module" id="m4">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-tag">Phần 4 • Coding &amp; QA Agent</div>
+        <h2 class="module-title">4. AI-Assisted Coding &amp; Tự động hóa Kiểm thử Web (Playwright)</h2>
+      </button>
+      <div class="module-body">
+        <h3>4.1. Dùng AI viết code không tạo "bom nổ chậm"</h3>
+        <p>Nhà tuyển dụng rất ngại người chỉ biết copy-paste code AI sinh ra mà không hiểu. Quy tắc vàng khi dùng AI hỗ trợ code website bán hàng / sửa lỗi:</p>
+        <ul>
+          <li><strong>Đọc kỹ Diff trước khi chạy:</strong> Kiểm tra AI có tự ý xóa logic cũ, đổi tên cột DB, hoặc tạo thêm thư viện không tồn tại (<em>package hallucination</em>) không.</li>
+          <li><strong>5 lỗ hổng AI hay mắc phải:</strong>
+            <ol>
+              <li>Quên kiểm tra phân quyền (user thường gọi thẳng API admin vẫn qua).</li>
+              <li>Nối chuỗi SQL thay vì dùng Parameterized Query (dính SQL Injection).</li>
+              <li>Quên validate giá tiền/số lượng âm ở Backend (tin hoàn toàn vào form Frontend!).</li>
+              <li>Thiếu xử lý <code>null</code>/<code>undefined</code> khi API trả về rỗng.</li>
+              <li>Hardcode API key / mật khẩu thẳng vào file frontend hoặc commit lên Git.</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>4.2. Lý thuyết Kiểm thử phần mềm (QA) cần nhớ lại</h3>
+        <ul>
+          <li><strong>Test Pyramid:</strong> Unit Test (nhiều, nhanh, test 1 hàm tính tiền/chiết khấu) → Integration Test (test API + DB) → E2E Test (giả lập người dùng thật bấm trình duyệt).</li>
+          <li><strong>Smoke Test:</strong> Bộ test ngắn nhất chạy ngay sau khi deploy (Trang chủ lên không? Đăng nhập được không? Đặt hàng được không?) để biết bản deploy có "chết" ngay không.</li>
+          <li><strong>Regression Test:</strong> Khi sửa lỗi A, chạy lại bộ test các tính năng B, C liên quan để chắc chắn sửa chỗ này không làm gãy chỗ khác.</li>
+          <li><strong>Bug Report chuẩn gồm 5 phần:</strong> Tiêu đề rõ ràng + Môi trường/URL + <strong>Các bước tái hiện (Steps to reproduce)</strong> + Kết quả mong đợi vs Thực tế + Bằng chứng (Ảnh/Trace/Console/Network log).</li>
+        </ul>
+
+        <h3>4.3. Playwright — Vũ khí cho Agent kiểm thử Web</h3>
+        <ul>
+          <li><strong>Auto-waiting &amp; Web-first Assertions:</strong> Không viết <code>sleep(3000)</code> (rất hay gây test chập chờn - <em>flaky test</em>). Dùng <code>await expect(locator).toBeVisible()</code> để Playwright tự đợi thông minh.</li>
+          <li><strong>Locators ưu tiên:</strong> Chọn theo cách người dùng nhìn thấy: <code>getByRole('button', { name: 'Đặt hàng' })</code>, <code>getByLabel(...)</code>, <code>getByTestId(...)</code> — tránh CSS selector dài ngoằng dễ gãy khi đổi giao diện.</li>
+          <li><strong>Bắt lỗi ngầm (Cực kỳ quan trọng cho Agent QA):</strong> Một trang web trông vẫn bấm được nhưng có thể lỗi ngầm API 500 hoặc lỗi JS đỏ lòm trong Console! Luôn gắn listener trong test:
+            <pre><code>page.on('pageerror', err =&gt; errors.push(err.message));
+page.on('response', res =&gt; {
+  if (res.status() &gt;= 400) apiErrors.push(res.status() + ' ' + res.url());
+});</code></pre>
+          </li>
+          <li><strong>Trace Viewer:</strong> Khi test fail, Playwright xuất file trace quay lại từng frame DOM, network request, console log giúp tìm ra nguyên nhân trong 30 giây.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 5 -->
+    <section class="module" id="m5">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-tag">Phần 5 • Ôn Kiến thức Kinh nghiệm</div>
+        <h2 class="module-title">5. Web, HTTP, Auth, JS/TS &amp; .NET/C# (Katsura + Inter-K)</h2>
+      </button>
+      <div class="module-body">
+        <p>Đây là phần ôn lại những khái niệm cốt lõi bạn đã từng làm ở Katsura, Inter-K nhưng lâu ngày có thể quên tên gọi chính xác khi phỏng vấn.</p>
+
+        <h3>5.1. HTTP Status Codes &amp; Debug nhanh</h3>
+        <ul>
+          <li><code>200 OK</code> / <code>201 Created</code> / <code>204 No Content</code>: Thành công.</li>
+          <li><code>400 Bad Request</code> / <code>422 Unprocessable Entity</code>: Dữ liệu client gửi lên sai định dạng / thiếu trường bắt buộc.</li>
+          <li><code>401 Unauthorized</code>: Chưa đăng nhập hoặc Token hết hạn/sai.</li>
+          <li><code>403 Forbidden</code>: Đã đăng nhập nhưng không có quyền vào chức năng đó.</li>
+          <li><code>404 Not Found</code>: Sai URL endpoint hoặc ID bản ghi không tồn tại.</li>
+          <li><code>429 Too Many Requests</code>: Gọi API quá nhanh (rất hay gặp ở OpenAI/Gemini/Telegram API → cần backoff/retry).</li>
+          <li><code>500 Internal Server Error</code>: Code backend văng exception chưa bắt → <strong>phải mở log server xem stack trace</strong>.</li>
+          <li><code>502 Bad Gateway</code> / <code>504 Gateway Timeout</code>: Nginx/Reverse proxy không kết nối được tới app backend (app sập) hoặc backend xử lý quá lâu.</li>
+        </ul>
+
+        <h3>5.2. CORS &amp; Authentication (Cookie vs JWT)</h3>
+        <ul>
+          <li><strong>CORS (Cross-Origin Resource Sharing):</strong> Là cơ chế bảo mật của <em>trình duyệt</em> (Postman/curl/n8n không bị CORS!). Khi Frontend ở <code>localhost:4200</code> gọi API ở <code>api.domain.com</code>, trình duyệt gửi request <code>OPTIONS</code> (Preflight) trước. Nếu Backend không trả header <code>Access-Control-Allow-Origin</code> hợp lệ → trình duyệt chặn.</li>
+          <li><strong>JWT (JSON Web Token):</strong> Gồm 3 phần <code>Header.Payload.Signature</code>. Lưu ý: <em>Payload chỉ là Base64, ai cũng giải mã đọc được</em>, tuyệt đối không nhét mật khẩu vào JWT! Signature giúp server kiểm tra token không bị sửa giả.</li>
+          <li><strong>Access Token + Refresh Token:</strong> Access token sống ngắn (15 phút); khi hết hạn dùng Refresh Token lấy token mới. Nếu dùng Cookie nhớ bật cờ <code>HttpOnly</code> (chống JS đọc trộm khi dính XSS), <code>Secure</code> (chỉ HTTPS), <code>SameSite</code> (giảm CSRF).</li>
+        </ul>
+
+        <h3>5.3. JavaScript / TypeScript cốt lõi</h3>
+        <ul>
+          <li><strong>Event Loop:</strong> JS chạy đơn luồng (single-threaded). <code>Call Stack</code> chạy code đồng bộ trước → tới <strong>Microtask Queue</strong> (<code>Promise.then</code>, <code>await</code>) → cuối cùng mới tới <strong>Macrotask Queue</strong> (<code>setTimeout</code>, I/O callback).</li>
+          <li><strong><code>Promise.all</code> vs chạy tuần tự:</strong> Nếu cần gọi 5 API độc lập cùng lúc, dùng <code>await Promise.all([...])</code> thay vì viết 5 dòng <code>await</code> nối tiếp (giảm thời gian chờ từ 5 giây xuống 1 giây). Dùng <code>Promise.allSettled</code> nếu muốn 1 cái lỗi không làm chết 4 cái còn lại.</li>
+        </ul>
+
+        <h3>5.4. .NET / C# cốt lõi (Katsura &amp; Inter-K)</h3>
+        <ul>
+          <li><strong>Dependency Injection Lifetimes (Cực hay hỏi!):</strong>
+            <ul>
+              <li><code>Transient</code>: Tạo mới mỗi lần được inject (dùng cho service nhẹ, không giữ trạng thái).</li>
+              <li><code>Scoped</code>: Tạo 1 lần cho suốt vòng đời <strong>1 HTTP Request</strong> (<code>DbContext</code> của Entity Framework mặc định là Scoped!).</li>
+              <li><code>Singleton</code>: Tạo 1 lần duy nhất suốt thời gian app chạy (cache config, HttpClientFactory). <em>Lỗi kinh điển:</em> Inject service <code>Scoped</code> vào <code>Singleton</code> → văng lỗi Captive Dependency!</li>
+            </ul>
+          </li>
+          <li><strong><code>IEnumerable</code> vs <code>IQueryable</code>:</strong>
+            <ul>
+              <li><code>IEnumerable</code> kéo dữ liệu về RAM rồi mới lọc bằng C# (nguy hiểm nếu bảng có 1 triệu dòng!).</li>
+              <li><code>IQueryable</code> (LINQ to SQL / EF) dịch biểu thức thành câu SQL <code>WHERE ...</code> chạy trực tiếp dưới Database rồi mới trả kết quả về.</li>
+            </ul>
+          </li>
+          <li><strong><code>async/await</code> trong C#:</strong> Không bao giờ gọi <code>.Result</code> hay <code>.Wait()</code> trên code async trong ASP.NET cũ vì rất dễ gây deadlock luồng; luôn truyền <code>CancellationToken</code> để hủy query/API khi client tắt request.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 6 -->
+    <section class="module" id="m6">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">Phần 6 • Ôn Database &amp; Cache</div>
+          <h2 class="module-title">6. Cơ sở dữ liệu (SQL, Index, Transaction, Backup) &amp; Redis</h2>
+        </div>
+        <span class="module-chevron">−</span>
+      </button>
+      <div class="module-body">
+        <h3>6.1. Index &amp; Tối ưu câu Query chậm</h3>
+        <ul>
+          <li><strong>Index hoạt động như mục lục sách:</strong> Dùng cấu trúc cây <strong>B-Tree</strong> giúp tìm kiếm <code>O(log N)</code> thay vì quét toàn bảng (Full Table Scan <code>O(N)</code>). Đổi lại, <code>INSERT/UPDATE/DELETE</code> sẽ chậm hơn một chút vì phải cập nhật lại Index.</li>
+          <li><strong>Composite Index (Index nhiều cột):</strong> Quy tắc <strong>Leftmost Prefix</strong> — nếu tạo Index trên <code>(shop_id, created_at)</code> thì query lọc theo <code>shop_id</code> hoặc <code>(shop_id, created_at)</code> sẽ ăn Index; nhưng chỉ lọc theo <code>created_at</code> không thôi thì <em>không ăn</em>!</li>
+          <li><strong>3 lý do khiến Index bị "vô hiệu hóa":</strong>
+            <ol>
+              <li>Bọc hàm lên cột trong <code>WHERE</code>: viết <code>WHERE YEAR(order_date) = 2026</code> sẽ mất Index → sửa thành <code>WHERE order_date &gt;= '2026-01-01' AND order_date &lt; '2027-01-01'</code>.</li>
+              <li>Dùng <code>LIKE '%keyword'</code> (dấu <code>%</code> ở đầu chuỗi).</li>
+              <li>Ép kiểu ngầm (cột là <code>VARCHAR</code> nhưng truyền số <code>WHERE phone = 0901...</code>).</li>
+            </ol>
+          </li>
+          <li><strong>Lỗi N+1 Query:</strong> Lấy danh sách 100 đơn hàng (1 query), rồi chạy vòng lặp <code>for</code>, mỗi đơn lại query lấy tên khách hàng (100 query) = 101 query! Khắc phục bằng <code>JOIN</code>, <code>WHERE IN (...)</code> hoặc <code>Include()</code> (Eager Loading) trong EF.</li>
+        </ul>
+
+        <h3>6.2. Transaction &amp; ACID</h3>
+        <ul>
+          <li><strong>A (Atomicity):</strong> Hoặc tất cả thành công, hoặc Rollback sạch sẽ (VD: trừ tồn kho + tạo đơn hàng + trừ điểm thưởng phải nằm chung 1 Transaction).</li>
+          <li><strong>C (Consistency):</strong> Dữ liệu luôn thỏa ràng buộc (khóa ngoại, số dư không âm).</li>
+          <li><strong>I (Isolation):</strong> 2 người cùng mua món hàng chỉ còn 1 cái tồn kho cùng lúc → nếu không có lock/transaction sẽ bị bán âm thành -1! Dùng <code>UPDATE products SET stock = stock - 1 WHERE id = @id AND stock &gt;= 1</code> hoặc transaction lock.</li>
+          <li><strong>D (Durability):</strong> Đã Commit là ghi xuống đĩa, cúp điện không mất.</li>
+          <li><strong>Deadlock:</strong> Giao dịch A khóa bảng 1 đợi bảng 2, Giao dịch B khóa bảng 2 đợi bảng 1 → đứng hình cả hai. Tránh bằng cách luôn cập nhật các bảng theo <strong>cùng một thứ tự cố định</strong> và giữ transaction thật ngắn (tuyệt đối không gọi API OpenAI/Telegram bên trong DB Transaction!).</li>
+        </ul>
+
+        <h3>6.3. Redis (Kiến thức mở rộng hay dùng với n8n &amp; Web)</h3>
+        <ul>
+          <li><strong>Redis là In-memory Key-Value Store:</strong> Dữ liệu nằm trên RAM nên đọc/ghi tính bằng mili-giây.</li>
+          <li><strong>4 công dụng thực tế nhất:</strong>
+            <ol>
+              <li><strong>Cache:</strong> Lưu danh sách sản phẩm bán chạy, cài đặt hệ thống kèm <code>TTL</code> (Time-To-Live, tự hết hạn).</li>
+              <li><strong>Session / Token store:</strong> Lưu Zalo Refresh Token, trạng thái hội thoại của Chatbot.</li>
+              <li><strong>Deduplication / Rate Limit:</strong> Lưu <code>message_id</code> vừa nhận để chống webhook chạy trùng.</li>
+              <li><strong>Queue (BullMQ):</strong> Hàng đợi job cho n8n/worker chạy nền.</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>6.4. Sao lưu dữ liệu (Backup &amp; Restore)</h3>
+        <ul>
+          <li><strong>Nguyên tắc bắt buộc:</strong> Luôn backup DB <em>trước khi</em> chạy script migration hoặc sửa dữ liệu production bằng tay.</li>
+          <li><strong>Lệnh nhanh hay dùng:</strong> <code>mysqldump -u user -p db_name &gt; backup_$(date +%F).sql</code> (MySQL) hoặc <code>pg_dump</code> (PostgreSQL), hoặc Export <code>.bak</code> (MSSQL).</li>
+          <li><strong>Kiểm tra backup:</strong> Một file backup không bao giờ được coi là an toàn cho đến khi bạn <strong>restore thử vào DB test</strong> và kiểm tra kích thước file khác 0!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 7 -->
+    <section class="module" id="m7">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">Phần 7 • Vận hành &amp; Debug</div>
+          <h2 class="module-title">7. Git, Linux, Đọc Log, Docker &amp; Quy chuẩn Bàn giao</h2>
+        </div>
+        <span class="module-chevron">−</span>
+      </button>
+      <div class="module-body">
+        <h3>7.1. Git thực chiến khi bảo trì hệ thống</h3>
+        <ul>
+          <li><strong><code>git fetch</code> vs <code>git pull</code>:</strong> <code>fetch</code> chỉ tải thông tin mới từ remote về để xem trước, chưa đụng vào code đang làm; <code>pull</code> = <code>fetch + merge</code>.</li>
+          <li><strong><code>git revert</code> vs <code>git reset</code>:</strong> Nếu đã push commit lỗi lên nhánh chung (<code>main</code>/<code>develop</code>), dùng <code>git revert &lt;hash&gt;</code> để tạo commit mới đảo ngược lại (an toàn cho cả team). Chỉ dùng <code>reset</code> ở nhánh local cá nhân chưa push.</li>
+          <li><strong><code>git stash</code>:</strong> Đang code dở tính năng A mà sếp báo sửa gấp bug B → <code>git stash</code> cất tạm code A, chuyển nhánh sửa bug B xong rồi quay lại <code>git stash pop</code>.</li>
+        </ul>
+
+        <h3>7.2. Lệnh Linux &amp; Kỹ năng Đọc Log tìm lỗi</h3>
+        <pre><code># Theo dõi log realtime:
+tail -f /var/log/nginx/error.log
+
+# Tìm chữ ERROR kèm 5 dòng xung quanh trong thư mục log:
+grep -rn -C 5 "ERROR" ./logs/
+
+# Xem log của service systemd (Ubuntu/Debian):
+journalctl -u my-app.service -n 100 --no-pager
+
+# Kiểm tra port nào đang chạy &amp; dung lượng ổ đĩa:
+ss -tulpn
+df -h
+free -m</code></pre>
+        <p><strong>Quy trình 4 bước xử lý lỗi trên hệ thống đang chạy (nhà trọ, chấm công, XNK, chatbot):</strong></p>
+        <ol>
+          <li><strong>Thu thập ngữ cảnh:</strong> Xin ảnh màn hình, thời điểm xảy ra lỗi, tài khoản user thao tác gì.</li>
+          <li><strong>Đọc Log &amp; Network:</strong> Xem Stack Trace ở backend/worker/n8n và HTTP response ở tab Network trình duyệt.</li>
+          <li><strong>Tái hiện ở Local/Staging:</strong> Dựng đúng input đó để làm lỗi xuất hiện lại chắc chắn 100% trước khi sửa.</li>
+          <li><strong>Sửa → Kiểm thử lại → Kiểm tra tác động phụ:</strong> Sửa xong test lại case lỗi + các luồng liên quan rồi mới deploy.</li>
+        </ol>
+
+        <h3>7.3. Docker cốt lõi (Đủ dùng để vận hành &amp; trả lời phỏng vấn)</h3>
+        <ul>
+          <li><strong>Image vs Container:</strong> Image giống như <em>bản cài đặt / class</em> (chỉ đọc); Container là <em>instance đang chạy</em> từ Image đó.</li>
+          <li><strong>Volume (Cực kỳ quan trọng!):</strong> Mặc định dữ liệu ghi trong container sẽ <strong>mất sạch</strong> khi xóa/recreate container. Luôn mount <code>volumes</code> trong <code>docker-compose.yml</code> cho Database và thư mục dữ liệu của <code>n8n</code> (<code>~/.n8n</code>).</li>
+          <li><strong>Networking trong Docker Compose:</strong> Các service chung file <code>docker-compose.yml</code> gọi nhau bằng <strong>tên service</strong> (VD: n8n gọi postgres bằng host <code>postgres:5432</code>, <em>KHÔNG dùng <code>localhost</code></em> vì trong container <code>localhost</code> là chính container đó!).</li>
+        </ul>
+        <pre><code>docker compose up -d              # Chạy nền toàn bộ stack
+docker compose ps                 # Xem trạng thái container (Up / Restarting / Exit)
+docker logs -f --tail 100 n8n     # Xem log container tên n8n
+docker exec -it my-db sh          # Chui vào shell bên trong container
+docker compose down               # Dừng &amp; xóa container (giữ nguyên Volume nếu không thêm -v)</code></pre>
+
+        <h3>7.4. Quy chuẩn 1 lần Bàn giao theo đúng JD</h3>
+        <div class="callout callout-tip">
+          JD nhấn mạnh: <em>"Mỗi lần bàn giao có bản chạy, kết quả kiểm thử và danh sách lỗi còn mở"</em>. Khi làm bài test hoặc đi làm, hãy luôn gửi theo mẫu 4 mục:
+          <br/>1) <strong>Bản chạy:</strong> Link staging / URL / Docker compose + Commit hash.
+          <br/>2) <strong>Kết quả kiểm thử:</strong> Danh sách test case Pass/Fail + ảnh/video chứng minh.
+          <br/>3) <strong>Danh sách lỗi còn mở (Known Issues):</strong> Việc gì chưa xử lý xong, mức độ ảnh hưởng, hướng xử lý tiếp theo.
+          <br/>4) <strong>Cách vận hành &amp; Backup:</strong> File <code>.env.example</code>, lệnh khởi chạy, vị trí log &amp; lệnh sao lưu.
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 8 -->
+    <section class="module" id="m8">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">Phần 8 • Ôn Phỏng vấn trên Xe buýt</div>
+          <h2 class="module-title">8. 14 Câu hỏi Thực chiến (Chạm để xem gợi ý trả lời)</h2>
+        </div>
+        <span class="module-chevron">−</span>
+      </button>
+      <div class="module-body">
+        <p>Chạm vào từng câu hỏi để tự kiểm tra kiến thức trước khi xem đáp án.</p>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">1. Webhook từ Telegram/Zalo gọi vào n8n bị chạy trùng 2–3 lần cùng 1 tin nhắn, vì sao và xử lý thế nào?</button>
+          <div class="qa-a"><strong>Nguyên nhân:</strong> Workflow xử lý quá lâu (như gọi LLM mất 10–15s) trước khi trả về HTTP 200 OK nên Telegram/Zalo tưởng timeout và retry lại.<br/><strong>Cách xử lý:</strong> Trả <code>200 OK</code> ngay ở đầu luồng (Webhook Respond Immediately) rồi xử lý bất đồng bộ; đồng thời lưu <code>message_id</code>/<code>update_id</code> vào DB hoặc Redis để kiểm tra nếu đã xử lý thì bỏ qua (Idempotency).</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">2. Làm sao đảm bảo AI Agent tổng hợp báo cáo Sale không bịa số liệu (Hallucination)?</button>
+          <div class="qa-a">Không cho LLM tự tính toán cộng trừ hay đoán số. Dùng SQL / code tính chính xác tổng doanh thu, số đơn trước rồi truyền JSON kết quả đã tính vào LLM với <code>Temperature = 0 - 0.2</code>, dùng System Prompt cấm suy diễn, ép Structured JSON Output và bắt buộc có bước quản lý duyệt (Human-in-the-Loop) trước khi gửi.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">3. Trong hệ thống RAG, vì sao tìm bằng Vector Search đôi khi trượt khi user hỏi đúng "mã sản phẩm" hoặc "tên khách hàng cụ thể"?</button>
+          <div class="qa-a">Vì Vector Embedding nắm <em>ngữ nghĩa tổng quát</em> chứ không nhạy với chuỗi ký tự chính xác như mã SKU hay tên riêng. Giải pháp là dùng <strong>Hybrid Search</strong> (kết hợp tìm từ khóa BM25/Full-text search + Vector Search) và thêm bước Rerank.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">4. Khi thiết kế luồng "trình quản lý xem và chỉnh sửa báo cáo qua Telegram trước khi gửi", bạn kiểm soát state ra sao?</button>
+          <div class="qa-a">Lưu bản nháp báo cáo vào DB với 1 <code>report_id</code> và trạng thái <code>PENDING</code>. Tin nhắn Telegram gửi đi đính kèm Inline Keyboard chứa <code>report_id</code>. Khi quản lý bấm Duyệt hoặc nhắn sửa, webhook đối chiếu đúng <code>report_id</code> và chỉ cho phép chuyển sang <code>SENT</code> 1 lần duy nhất (chặn bấm đúp nút).</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">5. Agent chạy theo lịch (Cron) báo 8h sáng Việt Nam mà tới 3h chiều mới chạy, tại sao?</button>
+          <div class="qa-a">Do server Linux hoặc Docker container đang chạy múi giờ mặc định là <strong>UTC</strong> (chậm hơn giờ VN 7 tiếng). Cần cấu hình biến môi trường <code>TZ=Asia/Ho_Chi_Minh</code> cho container/n8n hoặc quy đổi giờ cron sang UTC.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">6. Trong Docker Compose, n8n kết nối tới PostgreSQL bằng host "localhost:5432" nhưng bị báo Connection Refused?</button>
+          <div class="qa-a">Vì bên trong container n8n, <code>localhost</code> chính là bản thân container n8n chứ không phải máy host hay container Postgres. Phải dùng <strong>tên service</strong> định nghĩa trong <code>docker-compose.yml</code> (ví dụ <code>postgres:5432</code>) và đảm bảo cả hai nằm chung Docker network.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">7. Sau khi chạy "docker compose down" rồi "up" lại, toàn bộ workflow n8n hoặc dữ liệu DB biến mất. Nguyên nhân?</button>
+          <div class="qa-a">Do chưa khai báo <strong>Volume</strong> (Persistent Storage) để map thư mục dữ liệu ra ngoài container. Dữ liệu chỉ nằm trong lớp writable tạm thời của container nên khi container bị xóa thì mất sạch.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">8. Khi dùng Playwright kiểm thử web bán hàng, làm sao phát hiện lỗi ngầm khi giao diện vẫn hiển thị bình thường?</button>
+          <div class="qa-a">Lắng nghe sự kiện <code>page.on('pageerror')</code>, <code>page.on('console')</code> để bắt lỗi JavaScript và <code>page.on('response')</code> để bắt các API trả về status <code>&gt;= 400</code> (4xx/5xx), đồng thời dùng Trace Viewer &amp; Screenshot khi test fail.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">9. User báo trang web bán hàng bấm "Đặt hàng" nhưng đứng im không chuyển trang. Bạn debug từ đâu?</button>
+          <div class="qa-a">Mở DevTools (F12) → kiểm tra tab <strong>Console</strong> (xem lỗi JS) và tab <strong>Network</strong> (xem request API đặt hàng có bắn đi không, status code 4xx hay 5xx, payload gửi đi đúng chưa) → nếu API trả 500 thì mở log backend đọc Stack Trace → tái hiện lại trên local với đúng payload đó để sửa.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">10. Postman gọi API bình thường nhưng trình duyệt gọi từ Frontend lên lại bị lỗi đỏ CORS?</button>
+          <div class="qa-a">CORS là cơ chế bảo mật do <strong>trình duyệt</strong> thực thi khi gọi API khác Origin (khác domain/port/protocol), còn Postman không chạy trong trình duyệt nên không bị chặn. Cần cấu hình header <code>Access-Control-Allow-Origin</code> (và <code>Allow-Methods</code>, <code>Allow-Headers</code>) ở phía Backend/Nginx cho phép domain Frontend.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">11. Trong .NET (C#), phân biệt Transient, Scoped và Singleton. Lỗi gì xảy ra nếu inject DbContext vào Singleton?</button>
+          <div class="qa-a"><code>Transient</code>: tạo mới mỗi lần gọi; <code>Scoped</code>: sống suốt 1 HTTP request; <code>Singleton</code>: sống suốt vòng đời app. <code>DbContext</code> mặc định là <code>Scoped</code> (không thread-safe). Nếu inject vào <code>Singleton</code> sẽ văng lỗi Captive Dependency (hoặc crash/rò rỉ connection khi nhiều request chạy song song). Phải dùng <code>IServiceScopeFactory</code> để tạo scope mới bên trong Singleton.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">12. Bảng đơn hàng có 500.000 dòng, có Index trên cột "created_at" nhưng query vẫn chậm. Nguyên nhân hay gặp?</button>
+          <div class="qa-a">Thường do viết hàm bọc cột trong <code>WHERE</code> như <code>WHERE DATE(created_at) = '2026-12-10'</code> khiến DB không dùng được Index (phải đổi sang range <code>&gt;=</code> và <code>&lt;</code>), hoặc phân trang bằng <code>OFFSET</code> quá sâu, hoặc dính lỗi N+1 query ở tầng code.</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">13. Khi 2 khách cùng đặt 1 sản phẩm chỉ còn đúng 1 cái trong kho, làm sao không bị bán âm kho?</button>
+          <div class="qa-a">Bọc thao tác kiểm tra + trừ kho trong <strong>DB Transaction</strong> và dùng câu lệnh cập nhật có điều kiện nguyên tử: <code>UPDATE products SET stock = stock - 1 WHERE id = @id AND stock &gt;= 1</code>, sau đó kiểm tra số dòng bị ảnh hưởng (affected rows = 1 mới cho tạo đơn).</div>
+        </div>
+
+        <div class="qa-item">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">14. Bạn vừa phát hiện commit mới đẩy lên nhánh chung làm hỏng tính năng cũ, xử lý Git sao cho an toàn?</button>
+          <div class="qa-a">Dùng <code>git revert &lt;commit-hash&gt;</code> để tạo một commit mới đảo ngược thay đổi đó mà không làm lệch lịch sử Git của các thành viên khác (tránh dùng <code>git reset --hard</code> + force push trên nhánh chung).</div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Chúc bạn ôn bài hiệu quả trên xe buýt! Về nhà mở máy lên làm bài tập thực hành n8n &amp; OpenClaw theo lộ trình là sẵn sàng chiến bài test thực hành.
+    </p>
+  </div>
+
+  <script>
+    function syncChevrons() {
+      var modules = document.querySelectorAll('.module');
+      for (var i = 0; i < modules.length; i++) {
+        var isOpen = modules[i].className.indexOf('open') !== -1;
+        modules[i].querySelector('.module-chevron').innerHTML = isOpen ? '−' : '+';
+      }
+    }
+    syncChevrons();
+
+    function toggleModule(btn) {
+      var mod = btn.parentNode;
+      if (mod.className.indexOf('open') !== -1) {
+        mod.className = mod.className.replace(' open', '');
+        btn.querySelector('.module-chevron').innerHTML = '+';
+      } else {
+        mod.className += ' open';
+        btn.querySelector('.module-chevron').innerHTML = '−';
+      }
+    }
+
+    function toggleQA(btn) {
+      var item = btn.parentNode;
+      if (item.className.indexOf('open') !== -1) {
+        item.className = item.className.replace(' open', '');
+      } else {
+        item.className += ' open';
+      }
+    }
+
+    var toggleAllBtn = document.getElementById('toggleAllBtn');
+    var allExpanded = false;
+    toggleAllBtn.addEventListener('click', function () {
+      var modules = document.querySelectorAll('.module');
+      allExpanded = !allExpanded;
+      for (var i = 0; i < modules.length; i++) {
+        var mod = modules[i];
+        var chev = mod.querySelector('.module-chevron');
+        if (allExpanded) {
+          if (mod.className.indexOf('open') === -1) mod.className += ' open';
+          chev.innerHTML = '−';
+        } else {
+          mod.className = mod.className.replace(' open', '');
+          chev.innerHTML = '+';
+        }
+      }
+      toggleAllBtn.innerHTML = allExpanded ? 'Thu gọn' : 'Mở hết';
+    });
+
+    var themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', function () {
+      if (document.body.className.indexOf('dark') !== -1) {
+        document.body.className = document.body.className.replace('dark', '').trim();
+        themeBtn.innerHTML = 'Nền tối';
+      } else {
+        document.body.className = (document.body.className + ' dark').trim();
+        themeBtn.innerHTML = 'Nền sáng';
+      }
+    });
+
+    // Open target module when clicking TOC links
+    var tocLinks = document.querySelectorAll('.toc-list a');
+    for (var j = 0; j < tocLinks.length; j++) {
+      tocLinks[j].addEventListener('click', function () {
+        var targetId = this.getAttribute('href').replace('#', '');
+        var targetMod = document.getElementById(targetId);
+        if (targetMod && targetMod.className.indexOf('open') === -1) {
+          targetMod.className += ' open';
+          targetMod.querySelector('.module-chevron').innerHTML = '−';
+        }
+      });
+    }
+
+    // Reading progress bar
+    window.addEventListener('scroll', function () {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+    });
+  </script>
+</body>
+</html>
