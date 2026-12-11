@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Ôn Phỏng Vấn Backend (.NET) — Alta &amp; CV Junior</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #f1f5f9;
+      --inline-code-text: #0f172a;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --accent: #38bdf8;
+      --accent-soft: #0c4a6e;
+      --green: #34d399;
+      --green-soft: #064e3b;
+      --amber: #fbbf24;
+      --amber-soft: #451a03;
+      --purple: #c4b5fd;
+      --purple-soft: #2e1065;
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #1e293b;
+      --inline-code-text: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(2, 132, 199, 0.15);
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    .topbar-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+      padding-right: 8px;
+    }
+
+    .topbar-actions {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 6px;
+      min-height: 36px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .progress-bar-wrap {
+      height: 3px;
+      background: var(--border);
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 101;
+    }
+
+    .progress-bar-fill {
+      height: 3px;
+      background: var(--accent);
+      width: 0%;
+    }
+
+    /* Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 12px 76px 12px;
+    }
+
+    .intro-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .intro-card h1 {
+      margin: 0 0 6px 0;
+      font-size: 19.5px;
+      line-height: 1.3;
+    }
+
+    .intro-card p {
+      margin: 0 0 8px 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-right: 5px;
+      margin-bottom: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    /* Quick TOC */
+    .toc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .toc-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 8px 0;
+    }
+
+    .toc-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .toc-list li {
+      margin-bottom: 6px;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    /* Accordion Modules */
+    .module {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .module-header {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: none;
+      padding: 14px;
+      cursor: pointer;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      color: var(--text);
+      min-height: 48px;
+    }
+
+    .module-header-left {
+      padding-right: 10px;
+    }
+
+    .module-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .module-tag-cv {
+      color: var(--purple);
+    }
+
+    .module-tag-qa {
+      color: var(--green);
+    }
+
+    .module-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .module-chevron {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--muted);
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .module-body {
+      display: none;
+      padding: 0 14px 16px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .module.open .module-body {
+      display: block;
+    }
+
+    .module.open .module-chevron {
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 15.5px;
+      color: var(--accent);
+      margin: 16px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    h4 {
+      font-size: 14.5px;
+      margin: 12px 0 4px 0;
+      color: var(--text);
+    }
+
+    p {
+      margin: 6px 0 10px 0;
+      font-size: 15px;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 14.8px;
+    }
+
+    code {
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 13px;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-text);
+      padding: 1px 5px;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 11px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 12.6px;
+      line-height: 1.5;
+      margin: 8px 0 12px 0;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      word-break: normal;
+    }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+      font-size: 14.2px;
+    }
+
+    .callout-warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout-tip {
+      border-left-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .callout-cv {
+      border-left-color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 8px 0 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 440px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Flashcards for Q&A */
+    .qa-stats {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .qa-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .qa-item.mastered {
+      border-color: var(--green);
+    }
+
+    .qa-q {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: none;
+      padding: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 44px;
+      line-height: 1.4;
+    }
+
+    .qa-a {
+      display: none;
+      padding: 11px 12px;
+      font-size: 14.3px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .qa-item.open .qa-a {
+      display: block;
+    }
+
+    .qa-master-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .qa-item.mastered .qa-master-btn {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 20px;
+      padding: 0 8px;
+    }
+
+    /* Script Box (Elevator Pitch) */
+    .script-box {
+      background: var(--bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 11px 12px;
+      margin: 10px 0;
+    }
+
+    .script-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .script-text {
+      font-size: 14.5px;
+      line-height: 1.7;
+      font-style: italic;
+      margin: 0;
+    }
+
+    /* Bottom Thumb Navigation for iPhone 6 */
+    .bottom-thumb-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 7px 8px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    .thumb-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      margin: 0 2px;
+      -webkit-flex: 1;
+      flex: 1;
+      text-align: center;
+    }
+
+    .thumb-btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-title">Ôn Backend .NET — Alta</div>
+    <div class="topbar-actions">
+      <button type="button" class="btn" onclick="changeFontSize(-1)" aria-label="Giảm cỡ chữ">A-</button>
+      <button type="button" class="btn" onclick="changeFontSize(1)" aria-label="Tăng cỡ chữ">A+</button>
+      <button type="button" class="btn" id="themeBtn">Tối</button>
+      <button type="button" class="btn btn-primary" id="toggleAllBtn">Mở hết</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="intro-card">
+      <h1>Cẩm Nang Ôn Phỏng Vấn Backend (.NET) — Alta</h1>
+      <p>Tài liệu tối ưu cho <strong>iPhone 6</strong> (đọc offline trên xe buýt), bám sát <strong>JD Backend Alta</strong> và toàn bộ nội dung trong <strong>CV Junior</strong> bạn đã nộp.</p>
+      <div>
+        <span class="badge">C# / .NET Core / .NET 8-9</span>
+        <span class="badge">OOP &amp; SOLID</span>
+        <span class="badge">REST API &amp; Tích hợp</span>
+        <span class="badge">SQL &amp; EF Core</span>
+        <span class="badge badge-amber">NoSQL &amp; Bảo mật</span>
+        <span class="badge badge-purple">CV: Katsura &amp; Poseidon</span>
+        <span class="badge badge-green">Flashcard Q&amp;A</span>
+      </div>
+    </section>
+
+    <nav class="toc-card">
+      <div class="toc-title">Mục lục nhanh (Chạm để mở)</div>
+      <ul class="toc-list">
+        <li><a href="#m1">1. C# &amp; .NET Core (Nền tảng bắt buộc)</a></li>
+        <li><a href="#m2">2. Tư duy OOP, SOLID &amp; Design Patterns</a></li>
+        <li><a href="#m3">3. Viết API kết nối hệ thống, Mobile &amp; Front-end</a></li>
+        <li><a href="#m4">4. SQL (MSSQL), Index, Transaction &amp; EF Core</a></li>
+        <li><a href="#m5">5. NoSQL (Lợi thế JD) &amp; Vector DB</a></li>
+        <li><a href="#m6">6. Bảo mật cơ bản &amp; Vòng đời Web (SDLC)</a></li>
+        <li><a href="#m7">7. Giải trình CV Junior: Katsura &amp; Poseidon</a></li>
+        <li><a href="#m8">8. Bộ 18 Câu Hỏi Phỏng Vấn (Flashcard tự kiểm)</a></li>
+      </ul>
+    </nav>
+
+    <!-- MODULE 1 -->
+    <section class="module open" id="m1">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">JD: Thông thạo C#, .NET</div>
+          <h2 class="module-title">1. C# &amp; .NET Core (Nền tảng bắt buộc)</h2>
+        </div>
+        <div class="module-chevron">−</div>
+      </button>
+      <div class="module-body">
+        <h3>1.1. Value Type vs Reference Type</h3>
+        <ul>
+          <li><strong>Value Type</strong> (<code>int</code>, <code>double</code>, <code>bool</code>, <code>struct</code>, <code>enum</code>): Lưu trực tiếp giá trị trên <strong>Stack</strong> (hoặc inline trong object). Gán biến là <strong>copy giá trị</strong>, sửa biến mới không ảnh hưởng biến cũ.</li>
+          <li><strong>Reference Type</strong> (<code>class</code>, <code>string</code>, <code>array</code>, <code>interface</code>): Biến trên Stack chỉ giữ <strong>địa chỉ (tham chiếu)</strong> trỏ tới vùng nhớ trên <strong>Heap</strong>. Gán biến là copy địa chỉ — cùng trỏ 1 object.</li>
+          <li><strong>Lưu ý <code>string</code></strong>: Là Reference Type nhưng có tính chất <strong>Immutable</strong> (bất biến). Nối chuỗi nhiều lần trong vòng lặp bằng <code>+</code> sẽ tạo ra hàng loạt object rác trên Heap &rarr; dùng <code>StringBuilder</code> để tối ưu RAM.</li>
+        </ul>
+
+        <h3>1.2. IEnumerable vs IQueryable (Rất hay hỏi!)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>IEnumerable&lt;T&gt;</th>
+                <th>IQueryable&lt;T&gt;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nơi xử lý</strong></td>
+                <td>Trong <strong>bộ nhớ (RAM)</strong> của ứng dụng C#.</td>
+                <td>Dịch sang <strong>câu lệnh SQL</strong> chạy tại Database Server.</td>
+              </tr>
+              <tr>
+                <td><strong>Khi lọc <code>.Where()</code></strong></td>
+                <td>Kéo toàn bộ bảng về RAM rồi mới lọc (nguy hiểm nếu bảng lớn!).</td>
+                <td>Thêm <code>WHERE</code> vào SQL, chỉ kéo đúng dòng cần thiết về RAM.</td>
+              </tr>
+              <tr>
+                <td><strong>Dùng khi nào</strong></td>
+                <td>Dữ liệu đã nằm trong RAM (List, Array) hoặc sau khi đã query xong.</td>
+                <td>Đang xây dựng truy vấn với Entity Framework Core (<code>DbSet</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-tip">
+          <strong>Mẹo trả lời:</strong> Cả hai đều có <strong>Deferred Execution</strong> (chỉ thực thi khi gọi <code>.ToList()</code>, <code>.FirstOrDefault()</code>, <code>.Count()</code> hoặc duyệt <code>foreach</code>). Khi dùng EF Core, luôn giữ kiểu <code>IQueryable</code> để filter/phân trang trước rồi mới <code>ToListAsync()</code>.
+        </div>
+
+        <h3>1.3. Async / Await &amp; Task</h3>
+        <ul>
+          <li><strong>Mục đích</strong>: Giải phóng <strong>Thread</strong> trong Thread Pool khi chờ tác vụ <strong>I/O-bound</strong> (gọi DB, đọc file, gọi API ngoài). Trong lúc chờ DB trả dữ liệu, Thread đó quay lại phục vụ request của user khác &rarr; tăng khả năng chịu tải (throughput) của Web API.</li>
+          <li><strong>Quy tắc vàng</strong>:
+            <ul>
+              <li>Luôn dùng <code>async Task</code> hoặc <code>async Task&lt;T&gt;</code>; tránh <code>async void</code> (chỉ dùng cho event handler, vì <code>async void</code> không bắt được exception).</li>
+              <li><strong>Không bao giờ</strong> gọi <code>.Result</code> hoặc <code>.Wait()</code> trên Task bất đồng bộ trong ASP.NET vì dễ gây <strong>Deadlock</strong> hoặc nghẽn Thread Pool.</li>
+              <li>Truyền <code>CancellationToken</code> vào các API dài để hủy query DB khi client đã ngắt kết nối.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>1.4. Dependency Injection (DI) &amp; 3 Service Lifetimes</h3>
+        <p>ASP.NET Core tích hợp sẵn DI Container giúp code lỏng lẻo (loose coupling), dễ unit test.</p>
+        <ul>
+          <li><code>AddTransient</code>: Tạo instance <strong>mới mỗi lần được inject</strong>. Dùng cho service nhẹ, không giữ trạng thái (stateless).</li>
+          <li><code>AddScoped</code>: Tạo <strong>1 instance cho mỗi HTTP Request</strong>, dùng chung trong suốt request đó. Dùng cho <code>DbContext</code> của EF Core, Repository, Service xử lý nghiệp vụ.</li>
+          <li><code>AddSingleton</code>: Tạo <strong>1 instance duy nhất</strong> cho toàn bộ vòng đời ứng dụng. Dùng cho MemoryCache, Configuration, Logging.</li>
+        </ul>
+        <div class="callout callout-warn">
+          <strong>Bẫy phỏng vấn (Captive Dependency):</strong> Không được inject một service <code>Scoped</code> (như <code>DbContext</code>) vào một service <code>Singleton</code>! Vì Singleton sống mãi nên nó sẽ giữ <code>DbContext</code> sống mãi theo, gây rò rỉ bộ nhớ và lỗi concurrent thread.
+        </div>
+
+        <h3>1.5. Middleware Pipeline trong ASP.NET Core</h3>
+        <p>Mọi HTTP Request đi vào API đều chạy qua chuỗi Middleware theo thứ tự 2 chiều (vào và ra). Thứ tự chuẩn rất quan trọng:</p>
+        <pre><code>1. ExceptionHandler (bắt lỗi toàn cục)
+2. HttpsRedirection (ép HTTPS)
+3. StaticFiles (nếu có)
+4. Routing
+5. CORS (phải đặt trước Auth/Endpoints)
+6. Authentication (xác thực: bạn là ai? - 401)
+7. Authorization (phân quyền: bạn được làm gì? - 403)
+8. MapControllers() / Endpoints</code></pre>
+
+        <h3>1.6. Garbage Collection (GC) &amp; IDisposable</h3>
+        <ul>
+          <li><strong>GC</strong> tự động dọn vùng nhớ Heap không còn tham chiếu theo 3 thế hệ: <strong>Gen 0</strong> (object mới, ngắn hạn — dọn rất nhanh), <strong>Gen 1</strong> (trung gian), <strong>Gen 2</strong> (object sống lâu, hoặc Large Object Heap &ge; 85KB).</li>
+          <li>Với tài nguyên ngoài bộ nhớ quản lý (unmanaged resources: kết nối SQL, FileStream, Socket), cần implement <code>IDisposable</code> và bọc trong khối <code>using (...)</code> để giải phóng ngay lập tức, không chờ GC.</li>
+        </ul>
+
+        <h3>1.7. BackgroundService, Options Pattern &amp; Span&lt;T&gt; (Ghi điểm thêm)</h3>
+        <ul>
+          <li><strong><code>BackgroundService</code> / <code>IHostedService</code></strong>: Chạy tác vụ nền định kỳ hoặc xử lý hàng đợi (Job Queue) trong .NET mà không chặn HTTP request.</li>
+          <li><strong>Options Pattern</strong>: Đọc cấu hình từ <code>appsettings.json</code> vào class C# có kiểu dữ liệu rõ ràng:
+            <ul>
+              <li><code>IOptions&lt;T&gt;</code> (Singleton, đọc 1 lần lúc khởi động).</li>
+              <li><code>IOptionsSnapshot&lt;T&gt;</code> (Scoped, tự cập nhật theo từng request khi file config đổi).</li>
+              <li><code>IOptionsMonitor&lt;T&gt;</code> (Singleton, hỗ trợ lắng nghe <code>OnChange</code> cho Background Service).</li>
+            </ul>
+          </li>
+          <li><strong><code>Span&lt;T&gt;</code> / <code>ReadOnlySpan&lt;T&gt;</code></strong>: Cửa sổ quan sát vùng nhớ trên Stack giúp cắt/parse chuỗi lớn (<code>str.AsSpan(0, 10)</code>) mà không tạo rác trên Heap (Zero-allocation), giảm tải cho GC.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 2 -->
+    <section class="module" id="m2">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">JD: Tư duy lập trình OOP</div>
+          <h2 class="module-title">2. Tư duy OOP, SOLID &amp; Design Patterns</h2>
+        </div>
+        <div class="module-chevron">+</div>
+      </button>
+      <div class="module-body">
+        <h3>2.1. 4 Tính chất OOP (Kèm ví dụ C#)</h3>
+        <ul>
+          <li><strong>Encapsulation (Đóng gói)</strong>: Che giấu dữ liệu nội bộ bằng <code>private</code>, chỉ cho phép truy cập/thay đổi qua <code>public</code> method hoặc property có kiểm tra hợp lệ (ví dụ: không cho set số dư tài khoản âm).</li>
+          <li><strong>Inheritance (Kế thừa)</strong>: Class con tái sử dụng thuộc tính, hành vi của class cha (<code>class AdminUser : BaseUser</code>). C# chỉ cho đơn kế thừa class, nhưng cho implement nhiều interface.</li>
+          <li><strong>Polymorphism (Đa hình)</strong>: Cùng một lời gọi hàm nhưng hành vi khác nhau tùy đối tượng thực tế.
+            <ul>
+              <li><em>Runtime (Override)</em>: Class cha khai báo <code>virtual</code>, class con dùng <code>override</code>.</li>
+              <li><em>Compile-time (Overload)</em>: Cùng tên hàm nhưng khác tham số.</li>
+            </ul>
+          </li>
+          <li><strong>Abstraction (Trừu tượng)</strong>: Chỉ định nghĩa "làm gì" chứ không quan tâm chi tiết "làm như thế nào" thông qua <code>interface</code> hoặc <code>abstract class</code>.</li>
+        </ul>
+
+        <h3>2.2. Abstract Class vs Interface</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Đặc điểm</th>
+                <th>Abstract Class</th>
+                <th>Interface</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mối quan hệ</strong></td>
+                <td>"Is-A" (là một loại của...).</td>
+                <td>"Can-Do" (có khả năng làm...).</td>
+              </tr>
+              <tr>
+                <td><strong>Đa kế thừa</strong></td>
+                <td>1 class chỉ kế thừa 1 abstract class.</td>
+                <td>1 class implement được nhiều interface.</td>
+              </tr>
+              <tr>
+                <td><strong>Thành phần</strong></td>
+                <td>Có thể có field, constructor, code sẵn.</td>
+                <td>Chủ yếu là contract (chữ ký hàm/property).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.3. 5 Nguyên lý SOLID (Áp dụng vào Backend .NET)</h3>
+        <ul>
+          <li><strong>S — Single Responsibility</strong>: Mỗi class chỉ có 1 lý do để thay đổi. Controller chỉ nhận Request/trả Response; Service xử lý nghiệp vụ; Repository lo truy vấn DB.</li>
+          <li><strong>O — Open/Closed</strong>: Mở để mở rộng, đóng để sửa đổi. Ví dụ: Thêm cổng thanh toán mới (MoMo, VNPay) bằng cách tạo class mới implement <code>IPaymentService</code>, không sửa code <code>if/else</code> cũ.</li>
+          <li><strong>L — Liskov Substitution</strong>: Class con phải thay thế được class cha mà không làm hỏng chương trình (không ném <code>NotImplementedException</code> vô lý).</li>
+          <li><strong>I — Interface Segregation</strong>: Chia nhỏ interface lớn thành các interface chuyên biệt để class không phải implement những hàm mình không dùng.</li>
+          <li><strong>D — Dependency Inversion</strong>: Module cấp cao (Service) không phụ thuộc trực tiếp vào module cấp thấp (SqlRepository), cả hai cùng phụ thuộc vào abstraction (<code>IRepository</code>) &rarr; thực hiện qua <strong>Dependency Injection</strong>.</li>
+        </ul>
+
+        <h3>2.4. Design Patterns hay gặp ở Backend .NET</h3>
+        <ul>
+          <li><strong>Repository Pattern</strong>: Tách biệt logic truy vấn dữ liệu (EF Core / Dapper) khỏi tầng nghiệp vụ (Business Logic).</li>
+          <li><strong>Unit of Work</strong>: Gom nhiều thao tác ghi DB (nhiều Repository) vào chung 1 Transaction (<code>SaveChangesAsync()</code>), đảm bảo tất cả thành công hoặc cùng rollback.</li>
+          <li><strong>Factory Pattern</strong>: Tạo object linh hoạt theo điều kiện đầu vào (ví dụ: <code>NotificationFactory</code> trả về <code>EmailSender</code> hoặc <code>ZaloSender</code>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 3 -->
+    <section class="module" id="m3">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">JD: Viết API kết nối hệ thống, Mobile &amp; FE</div>
+          <h2 class="module-title">3. Thiết kế RESTful API &amp; Tích hợp hệ thống</h2>
+        </div>
+        <div class="module-chevron">+</div>
+      </button>
+      <div class="module-body">
+        <h3>3.1. HTTP Methods &amp; Idempotency</h3>
+        <ul>
+          <li><code>GET</code>: Lấy dữ liệu (An toàn, Idempotent — gọi 1 lần hay 10 lần không đổi dữ liệu).</li>
+          <li><code>POST</code>: Tạo mới tài nguyên (<strong>Không</strong> Idempotent — gọi 2 lần tạo 2 đơn hàng nếu không chặn).</li>
+          <li><code>PUT</code>: Cập nhật <strong>toàn bộ</strong> tài nguyên (Idempotent).</li>
+          <li><code>PATCH</code>: Cập nhật <strong>một phần</strong> tài nguyên (ví dụ chỉ đổi trạng thái đơn).</li>
+          <li><code>DELETE</code>: Xóa tài nguyên (Idempotent).</li>
+        </ul>
+
+        <h3>3.2. HTTP Status Codes chuẩn</h3>
+        <ul>
+          <li><code>200 OK</code>: Thành công (GET, PUT, PATCH).</li>
+          <li><code>201 Created</code>: Tạo mới thành công (POST), kèm header <code>Location</code>.</li>
+          <li><code>204 No Content</code>: Thành công nhưng không cần trả body (thường dùng cho DELETE).</li>
+          <li><code>400 Bad Request</code>: Dữ liệu client gửi lên sai định dạng / fail validation.</li>
+          <li><code>401 Unauthorized</code>: Chưa đăng nhập hoặc Token hết hạn / không hợp lệ.</li>
+          <li><code>403 Forbidden</code>: Đã đăng nhập nhưng không có quyền truy cập tài nguyên này.</li>
+          <li><code>404 Not Found</code>: Không tìm thấy tài nguyên.</li>
+          <li><code>409 Conflict</code>: Xung đột dữ liệu (ví dụ: trùng email đã đăng ký, hoặc xung đột phiên bản).</li>
+          <li><code>500 Internal Server Error</code>: Lỗi không mong muốn ở server (không trả stack trace ra ngoài!).</li>
+        </ul>
+
+        <h3>3.3. Phục vụ Mobile &amp; Front-end chuẩn</h3>
+        <ul>
+          <li><strong>Dùng DTO (Data Transfer Object)</strong>: Không bao giờ trả trực tiếp Entity (Model DB) ra API vì dễ lộ cột nhạy cảm (<code>PasswordHash</code>) và dễ lỗi vòng lặp tham chiếu JSON.</li>
+          <li><strong>Validation</strong>: Validate ngay ở đầu vào bằng <code>DataAnnotations</code> hoặc <code>FluentValidation</code> + <code>[ApiController]</code> tự động trả <code>400 Bad Request</code>.</li>
+          <li><strong>Phân trang (Pagination)</strong>: Luôn phân trang với danh sách lớn (<code>pageIndex</code>, <code>pageSize</code>, trả về <code>items</code> + <code>totalCount</code>). Với dữ liệu feed mobile dài vô tận có thể dùng Cursor-based pagination.</li>
+          <li><strong>CORS</strong>: Front-end chạy khác domain/port với API nên Backend phải cấu hình <code>AddCors()</code> chỉ định rõ origin được phép (tránh <code>AllowAnyOrigin()</code> kèm credentials ở Production).</li>
+          <li><strong>API Contract</strong>: Dùng <strong>Swagger / OpenAPI</strong> để Mobile &amp; FE đọc tài liệu và test API trực tiếp.</li>
+        </ul>
+
+        <h3>3.4. Kết nối giữa các hệ thống (System Integration)</h3>
+        <ul>
+          <li><strong><code>IHttpClientFactory</code></strong>: Trong .NET, <strong>không</strong> dùng <code>new HttpClient()</code> trong <code>using</code> liên tục vì sẽ gây cạn kiệt cổng mạng (<strong>Socket Exhaustion</strong>). Phải đăng ký <code>AddHttpClient()</code> để .NET quản lý pool kết nối.</li>
+          <li><strong>Chịu lỗi (Resilience với Polly)</strong>: Đặt <code>Timeout</code> rõ ràng; dùng <strong>Retry</strong> (với Exponential Backoff + Jitter) cho lỗi tạm thời (503, timeout); dùng <strong>Circuit Breaker</strong> (ngắt mạch tạm thời khi API đối tác chết liên tục để tránh nghẽn toàn hệ thống); dùng <strong>Idempotency Key</strong> khi gọi API thanh toán/đồng bộ để tránh trùng dữ liệu.</li>
+          <li><strong>Webhook / Background Queue</strong>: Nếu hệ thống ngoài gửi dữ liệu qua Webhook hoặc tác vụ nặng (gửi mail, xuất báo cáo), nên nhận request, lưu job vào DB/Queue rồi trả <code>200/202</code> ngay, để Background Worker (<code>IHostedService</code>) xử lý sau.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 4 -->
+    <section class="module" id="m4">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">JD: Thông thạo SQL</div>
+          <h2 class="module-title">4. SQL (MSSQL), Index, Transaction &amp; EF Core</h2>
+        </div>
+        <div class="module-chevron">+</div>
+      </button>
+      <div class="module-body">
+        <h3>4.1. JOIN, WHERE vs HAVING</h3>
+        <ul>
+          <li><code>INNER JOIN</code>: Chỉ lấy các dòng khớp nhau ở cả 2 bảng.</li>
+          <li><code>LEFT JOIN</code>: Lấy toàn bộ bảng bên trái; bên phải không khớp sẽ là <code>NULL</code>.</li>
+          <li><code>WHERE</code> lọc <strong>trước khi</strong> gom nhóm (<code>GROUP BY</code>). <code>HAVING</code> lọc <strong>sau khi</strong> đã gom nhóm (dùng với <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>).</li>
+        </ul>
+
+        <h3>4.2. Index (Chỉ mục) — Cơ chế &amp; Đánh đổi</h3>
+        <ul>
+          <li><strong>Index</strong> giống như mục lục sách (thường dùng cấu trúc <strong>B-Tree</strong>), giúp DB tìm dòng dữ liệu nhanh (O(log N)) thay vì quét toàn bộ bảng (Table Scan).</li>
+          <li><strong>Clustered Index</strong>: Sắp xếp vật lý dữ liệu trong bảng theo thứ tự khóa (mỗi bảng chỉ có <strong>1</strong> Clustered Index, mặc định là Primary Key).</li>
+          <li><strong>Non-Clustered Index</strong>: Tạo cấu trúc cây riêng chứa giá trị cột được đánh index và con trỏ trỏ tới dòng dữ liệu gốc (mỗi bảng có thể có nhiều).</li>
+          <li><strong>Đánh đổi (Trade-off)</strong>: Index giúp <code>SELECT</code> nhanh hơn rất nhiều, nhưng làm <strong>chậm <code>INSERT / UPDATE / DELETE</code></strong> (vì phải cập nhật lại cây Index) và tốn thêm dung lượng ổ đĩa.</li>
+        </ul>
+
+        <h3>4.3. Transaction &amp; ACID</h3>
+        <p>Khi chuyển tiền hoặc tạo đơn hàng + trừ tồn kho, phải bọc trong Transaction để đảm bảo <strong>ACID</strong>:</p>
+        <ul>
+          <li><strong>A — Atomicity (Nguyên tử)</strong>: Hoặc thành công tất cả, hoặc thất bại thì Rollback toàn bộ.</li>
+          <li><strong>C — Consistency (Nhất quán)</strong>: Dữ liệu luôn thỏa mãn ràng buộc (FK, Check, Unique) trước và sau transaction.</li>
+          <li><strong>I — Isolation (Cô lập)</strong>: Các transaction chạy đồng thời không giẫm chân nhau (mặc định MSSQL là <code>Read Committed</code> — không đọc dữ liệu chưa commit / tránh Dirty Read).</li>
+          <li><strong>D — Durability (Bền vững)</strong>: Đã Commit là ghi xuống đĩa cứng an toàn, mất điện cũng không mất.</li>
+        </ul>
+
+        <h3>4.4. Tối ưu Entity Framework Core (EF Core)</h3>
+        <ul>
+          <li><strong><code>AsNoTracking()</code></strong>: Dùng cho mọi câu query <strong>chỉ đọc (GET)</strong> để EF Core không lưu bản sao vào Change Tracker &rarr; giảm RAM và tăng tốc độ.</li>
+          <li><strong>N+1 Query Problem</strong>: Lỗi kinh điển khi loop qua danh sách N đơn hàng rồi trong mỗi vòng lặp lại query chi tiết đơn hàng (tổng 1 + N câu SQL).
+            <br /><em>Cách sửa:</em> Dùng <code>.Include(x =&gt; x.OrderItems)</code> (Eager Loading) hoặc tốt nhất là dùng <strong>Projection <code>.Select(x =&gt; new OrderDto { ... })</code></strong> để chỉ lấy đúng các cột cần thiết.
+          </li>
+          <li><strong>Code-First Migrations</strong>: Quản lý thay đổi schema DB bằng code C# (<code>Add-Migration</code>, <code>Update-Database</code>) giúp đồng bộ môi trường Dev / Staging / Production.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 5 -->
+    <section class="module" id="m5">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">JD: Am hiểu NoSQL là lợi thế</div>
+          <h2 class="module-title">5. NoSQL &amp; Cách bạn đã dùng trong CV</h2>
+        </div>
+        <div class="module-chevron">+</div>
+      </button>
+      <div class="module-body">
+        <h3>5.1. So sánh SQL vs NoSQL</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>SQL (MSSQL, PostgreSQL)</th>
+                <th>NoSQL (MongoDB, Redis, Qdrant)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cấu trúc</strong></td>
+                <td>Bảng, dòng, cột cố định (Schema-on-write).</td>
+                <td>Document (JSON), Key-Value, Vector, Graph (Linh hoạt).</td>
+              </tr>
+              <tr>
+                <td><strong>Quan hệ</strong></td>
+                <td>Mạnh về JOIN, khóa ngoại, chuẩn hóa.</td>
+                <td>Thường nhúng dữ liệu (embed) để đọc 1 lần, ít JOIN.</td>
+              </tr>
+              <tr>
+                <td><strong>Mở rộng</strong></td>
+                <td>Thường Scale-up (nâng cấp phần cứng).</td>
+                <td>Dễ Scale-out (chia nhỏ ra nhiều server - Sharding).</td>
+              </tr>
+              <tr>
+                <td><strong>Tính toàn vẹn</strong></td>
+                <td>ACID chặt chẽ.</td>
+                <td>Thường ưu tiên hiệu năng / Eventual Consistency (BASE).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5.2. 3 Loại NoSQL phổ biến cho Backend</h3>
+        <ul>
+          <li><strong>Key-Value / In-Memory (Redis)</strong>: Lưu trong RAM siêu nhanh. Dùng làm <strong>Cache</strong> (giảm tải cho SQL), lưu Session, Rate Limiting (chặn spam API), hoặc Message Queue.</li>
+          <li><strong>Document DB (MongoDB)</strong>: Lưu JSON (BSON). Phù hợp dữ liệu cấu trúc hay thay đổi như Log hệ thống, cấu hình động, mô tả sản phẩm đa thuộc tính, nội dung bài viết.</li>
+          <li><strong>Vector DB (Qdrant, Pinecone — có trong CV Poseidon của bạn!)</strong>: Lưu trữ vector embedding (mảng số thực) để tìm kiếm theo <strong>ngữ nghĩa (Semantic Search)</strong> bằng Cosine Similarity.</li>
+        </ul>
+
+        <div class="callout callout-cv">
+          <strong>Điểm cộng từ CV của bạn:</strong> Trong dự án <strong>Poseidon</strong>, bạn áp dụng mô hình <strong>Polyglot Persistence</strong> (kết hợp cả SQL và NoSQL): dùng <strong>MSSQL / SQLite</strong> để lưu dữ liệu có cấu trúc (tài khoản, trạng thái job, log giao dịch) và dùng <strong>Qdrant / Pinecone (NoSQL Vector Store)</strong> để lưu kiến thức dạng vector cho RAG!
+        </div>
+
+        <h3>5.3. Chiến lược Caching với Redis (NoSQL phổ biến nhất khi đi làm)</h3>
+        <ul>
+          <li><strong><code>IMemoryCache</code> vs Redis (<code>IDistributedCache</code>)</strong>: MemoryCache lưu trên RAM từng server (nhanh nhất, nhưng mất khi restart và không đồng bộ khi chạy nhiều server). Redis lưu tập trung trên RAM dùng chung cho mọi server, hỗ trợ TTL (hết hạn tự động).</li>
+          <li><strong>Cache-Aside Pattern</strong>: Kiểm tra Redis trước &rarr; Trúng (Hit) trả về ngay &rarr; Trượt (Miss) thì query SQL &rarr; Ghi vào Redis kèm TTL &rarr; Trả về client.</li>
+          <li><strong>Cache Stampede</strong>: Khi 1 key hot hết hạn, hàng trăm request cùng đâm xuống SQL cùng lúc. Khắc phục bằng Lock (<code>SemaphoreSlim</code> hoặc Distributed Lock) để chỉ 1 request query SQL và nạp lại cache.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 6 -->
+    <section class="module" id="m6">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag">JD: Bảo mật cơ bản &amp; Quy trình phát triển Web</div>
+          <h2 class="module-title">6. Bảo mật cơ bản &amp; Toàn bộ quy trình Web (SDLC)</h2>
+        </div>
+        <div class="module-chevron">+</div>
+      </button>
+      <div class="module-body">
+        <h3>6.1. Bảo mật Backend cơ bản (Phải nắm chắc)</h3>
+        <ul>
+          <li><strong>Authentication vs Authorization</strong>:
+            <ul>
+              <li><em>Authentication (401)</em>: Xác minh danh tính (User có đúng là người đó không? &mdash; Login, JWT).</li>
+              <li><em>Authorization (403)</em>: Kiểm tra quyền hạn (User này có được xóa bài viết của người khác không? &mdash; Role-based / Policy-based).</li>
+            </ul>
+          </li>
+          <li><strong>JWT (JSON Web Token)</strong>: Gồm 3 phần cách nhau bởi dấu chấm <code>Header.Payload.Signature</code>.
+            <ul>
+              <li>Payload chỉ là Base64Url (ai cũng giải mã đọc được!), nên <strong>tuyệt đối không nhét mật khẩu hay bí mật vào Payload</strong>.</li>
+              <li>Server dùng Secret Key để xác thực chữ ký <code>Signature</code>, đảm bảo token không bị sửa đổi.</li>
+              <li>Kết hợp <strong>Access Token</strong> (thời hạn ngắn: 15-30 phút) và <strong>Refresh Token</strong> (lưu DB, thời hạn dài hơn, có thể thu hồi khi user logout/bị lộ).</li>
+            </ul>
+          </li>
+          <li><strong>Lưu mật khẩu</strong>: Bắt buộc dùng thuật toán băm một chiều chậm có <strong>Salt</strong> như <code>BCrypt</code>, <code>Argon2</code> hoặc <code>PBKDF2</code> (ASP.NET Identity dùng PBKDF2). Không dùng MD5/SHA1 vì dễ bị dò bằng Rainbow Table.</li>
+          <li><strong>Phòng chống lỗ hổng phổ biến</strong>:
+            <ul>
+              <li><strong>SQL Injection</strong>: Không nối chuỗi SQL trực tiếp (<code>"SELECT * FROM Users WHERE Name = '" + name + "'"</code>). Luôn dùng Parameterized Query hoặc EF Core LINQ.</li>
+              <li><strong>XSS (Cross-Site Scripting)</strong>: Sanitize / Encode dữ liệu người dùng trước khi hiển thị HTML; dùng cookie <code>HttpOnly</code> cho token để JS không đọc trộm được.</li>
+              <li><strong>Bảo vệ Secrets</strong>: Không bao giờ commit Connection String, API Key lên Git. Dùng <code>User Secrets</code> ở Dev và <code>Environment Variables</code> / Key Vault ở Production.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>6.2. Toàn bộ quá trình phát triển Web (Thiết kế &rarr; Phát triển &rarr; Thực thi)</h3>
+        <ol>
+          <li><strong>Giai đoạn Thiết kế (Design)</strong>:
+            <ul>
+              <li>Đọc hiểu yêu cầu nghiệp vụ (BRD/SRS) &rarr; xác định các luồng dữ liệu.</li>
+              <li>Thiết kế Database Schema (ERD, khóa chính/ngoại, index).</li>
+              <li>Thiết kế API Contract (Endpoint, Request/Response DTO, Error Code) để Frontend/Mobile làm song song.</li>
+            </ul>
+          </li>
+          <li><strong>Giai đoạn Phát triển (Development)</strong>:
+            <ul>
+              <li>Quản lý source bằng Git (tạo branch theo feature/fix, Pull Request, Code Review).</li>
+              <li>Viết code theo kiến trúc phân tầng (Controller &rarr; Service &rarr; Repository), xử lý lỗi tập trung (Global Exception Middleware), ghi Log rõ ràng (<code>ILogger</code> / <code>Serilog</code>).</li>
+              <li>Test API qua Swagger/Postman và viết Unit Test cho logic quan trọng.</li>
+            </ul>
+          </li>
+          <li><strong>Giai đoạn Thực thi &amp; Vận hành (Deployment &amp; Optimization)</strong>:
+            <ul>
+              <li>Build &amp; Publish (.NET Publish / Docker), chạy sau Reverse Proxy (Nginx / IIS) có chứng chỉ SSL (HTTPS).</li>
+              <li>Chạy DB Migration an toàn.</li>
+              <li>Theo dõi Log, Health-check, phát hiện query chậm (SQL Profiler / EF Core logging) để tối ưu Index hoặc thêm Cache (Redis/MemoryCache).</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- MODULE 7 -->
+    <section class="module" id="m7">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag module-tag-cv">Bảo vệ CV Junior của bạn</div>
+          <h2 class="module-title">7. Giải trình CV: Katsura Vietnam &amp; Poseidon</h2>
+        </div>
+        <div class="module-chevron">+</div>
+      </button>
+      <div class="module-body">
+        <div class="callout callout-cv">
+          <strong>Nguyên tắc vàng khi nói về CV:</strong> Nói thật, rõ ràng phạm vi mình làm, nhấn mạnh vào <strong>tư duy Backend (.NET, SQL, API, xử lý dữ liệu)</strong> và <strong>khả năng tự học công nghệ mới</strong> — đúng 2 điểm Alta cần!
+        </div>
+
+        <h3>7.0. Kịch Bản Nói 60 Giây (Học thuộc để mở đầu tự tin)</h3>
+        <div class="script-box">
+          <div class="script-badge">Khi HR / Tech Lead hỏi: "Em giới thiệu bản thân và kinh nghiệm .NET của mình nhé?"</div>
+          <p class="script-text">
+            "Dạ chào anh/chị, em là Phương, tốt nghiệp Kỹ thuật Phần mềm ĐH FPT. Kinh nghiệm thực tế gần nhất của em là tại Katsura Vietnam năm 2025, nơi em phát triển các module web doanh nghiệp cho khách hàng Nhật ngành Gas &amp; LPG bằng C#, .NET Core và MSSQL Server — tập trung vào viết API, xử lý nghiệp vụ tính toán, tối ưu dữ liệu cho lưới AG-Grid/SpreadJS và xuất báo cáo ActiveReports.<br /><br />
+            Sang năm 2026, em tự nghiên cứu và xây dựng dự án cá nhân Poseidon trên nền tảng .NET 9 và Angular 20 để áp dụng AI Agents (Semantic Kernel, OpenAI/Gemini) kết hợp cả SQL (MSSQL/SQLite) và NoSQL Vector DB (Qdrant/Pinecone). Khi đọc JD vị trí Backend của Alta, em thấy định hướng làm C#, .NET, SQL, viết API kết nối hệ thống và tự nghiên cứu công nghệ mới hoàn toàn khớp với thế mạnh và lộ trình phát triển của em ạ."
+          </p>
+        </div>
+
+        <h3>7.1. Kinh nghiệm tại KATSURA VIETNAM (2025) — Fullstack .NET Developer</h3>
+        <p><strong>Trong CV bạn ghi:</strong> Phát triển &amp; bảo trì module web doanh nghiệp cho khách hàng Nhật ngành Gas &amp; LPG; làm lưới dữ liệu mật độ cao (<code>AG-Grid</code>, <code>SpreadJS</code>) và báo cáo (<code>ActiveReports</code>); làm việc theo quy chuẩn Nhật dùng <code>Git</code>, <code>Backlog</code>.</p>
+        <h4>Nếu họ hỏi "Ở Katsura bạn làm Backend cụ thể gì?"</h4>
+        <ul>
+          <li><strong>Tech stack</strong>: <code>C#</code>, <code>.NET Core</code>, <code>MSSQL Server</code> (cùng Frontend <code>TypeScript/JS</code>).</li>
+          <li><strong>Nghiệp vụ Backend</strong>: Viết các API và business logic xử lý dữ liệu nghiệp vụ Gas/LPG (tính toán sản lượng, đơn giá, đối soát số liệu, phân quyền thao tác).</li>
+          <li><strong>Phục vụ Data Grid &amp; Reporting</strong>:
+            <ul>
+              <li><code>AG-Grid</code> &amp; <code>SpreadJS</code> hiển thị hàng ngàn dòng dữ liệu dạng Excel &rarr; Backend phải viết API hỗ trợ <strong>phân trang, lọc, sắp xếp phía Server</strong> và nhận dữ liệu cập nhật hàng loạt (batch save) bọc trong <strong>SQL Transaction</strong> để không bị lỗi nửa chừng.</li>
+              <li><code>ActiveReports</code>: Backend tổng hợp, truy vấn dữ liệu từ <code>MSSQL Server</code> (dùng JOIN, GROUP BY, tối ưu query) để đổ vào template xuất báo cáo/hóa đơn chính xác cho khách Nhật.</li>
+            </ul>
+          </li>
+          <li><strong>Tác phong làm việc</strong>: Tuân thủ coding convention, quản lý task/bug chặt chẽ qua <code>Backlog</code> và <code>Git</code>, kiểm tra kỹ edge case theo tiêu chuẩn offshore Nhật.</li>
+        </ul>
+
+        <h3>7.2. Dự án cá nhân POSEIDON (2026) — Autonomous AI Agents &amp; Content Automation</h3>
+        <p><strong>Trong CV bạn ghi:</strong> Xây dựng nền tảng multi-agent automation; tích hợp <code>Semantic Kernel</code>, <code>OpenAI</code>, <code>Gemini</code>, RAG với <code>Pinecone</code>, <code>Qdrant</code>; dùng <code>.NET 9</code>, <code>Angular 20</code>, <code>MSSQL Server</code>, <code>SQLite</code>.</p>
+        <h4>Nếu họ hỏi "Dự án Poseidon là gì? Bạn làm thật phần nào?"</h4>
+        <ul>
+          <li><strong>Định vị rõ</strong>: Đây là dự án <strong>Self-built &amp; R&amp;D cá nhân</strong> để mình tự nghiên cứu công nghệ mới (<code>.NET 9</code>, <code>Angular 20</code>, AI Agents, Vector DB) — chứng minh trực tiếp tiêu chí <em>"Khả năng tự nghiên cứu tài liệu, công nghệ mới"</em> trong JD của Alta.</li>
+          <li><strong>Kiến trúc Backend trong Poseidon</strong>:
+            <ul>
+              <li>Dùng <strong>.NET 9</strong> làm Backend API giao tiếp với <strong>Angular 20</strong> qua RESTful API.</li>
+              <li>Tích hợp <strong>Semantic Kernel</strong> (SDK chính chủ của Microsoft cho .NET) để điều phối gọi LLM (OpenAI/Gemini) và kết nối các plugin/tool.</li>
+              <li>Kết hợp <strong>MSSQL / SQLite</strong> (lưu cấu hình, lịch sử chạy, metadata) với <strong>NoSQL Vector DB (Qdrant / Pinecone)</strong> để lưu trữ embedding phục vụ tìm kiếm ngữ nghĩa (RAG).</li>
+              <li>Xử lý bất đồng bộ (<code>async/await</code>), gọi API ngoài qua HTTP Client, quản lý trạng thái job và xử lý lỗi/rate limit khi gọi LLM API.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>7.3. Câu hỏi về học vấn &amp; định hướng (FPT 2013–2017 &rarr; 2025-2026)</h3>
+        <ul>
+          <li><strong>Nếu bị hỏi khoảng thời gian sau tốt nghiệp hoặc vì sao chọn Backend ở Alta:</strong> Trả lời thẳng thắn, tích cực: Giai đoạn 2025 mình tập trung làm thực tế tại Katsura với stack <strong>C# / .NET Core / MSSQL</strong>, sau đó 2026 mình tự R&amp;D sâu hơn về <strong>.NET 9</strong> và tích hợp hệ thống/AI. Mình nhận thấy thế mạnh và định hướng lâu dài là <strong>Backend .NET</strong> (thiết kế API, xử lý dữ liệu SQL/NoSQL, tối ưu hiệu năng và tích hợp hệ thống) nên rất phù hợp với vị trí Backend tại Alta.</li>
+        </ul>
+
+        <h3>7.4. Bảng "Chuyển Ngữ" Công Việc Thực Tế &rarr; Ngôn Ngữ Kỹ Thuật</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Việc bạn đã làm</th>
+                <th>Cách nói chuyên nghiệp khi phỏng vấn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Làm màn hình lưới <code>AG-Grid</code> / <code>SpreadJS</code></td>
+                <td><em>"Em thiết kế API .NET Core hỗ trợ phân trang, lọc, sắp xếp phía server và xử lý batch update trong SQL Transaction để đảm bảo toàn vẹn dữ liệu."</em></td>
+              </tr>
+              <tr>
+                <td>Xuất báo cáo <code>ActiveReports</code></td>
+                <td><em>"Em tối ưu câu truy vấn MSSQL (JOIN, GROUP BY) và tổng hợp DTO/Dataset chính xác phục vụ xuất báo cáo doanh nghiệp chuẩn Nhật."</em></td>
+              </tr>
+              <tr>
+                <td>Fix bug chạy chậm / treo app</td>
+                <td><em>"Em rà soát query EF Core (dùng <code>AsNoTracking</code>, xử lý N+1 Query) và kiểm tra <code>async/await</code>, giải phóng tài nguyên <code>IDisposable</code>."</em></td>
+              </tr>
+              <tr>
+                <td>Làm dự án R&amp;D Poseidon</td>
+                <td><em>"Em tự thiết kế Backend .NET 9 kết nối đa hệ thống (LLM API, Vector DB Qdrant/Pinecone) và kết hợp SQLite/MSSQL theo mô hình Polyglot Persistence."</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 8 -->
+    <section class="module" id="m8">
+      <button type="button" class="module-header" onclick="toggleModule(this)">
+        <div class="module-header-left">
+          <div class="module-tag module-tag-qa">Tự kiểm tra trên xe buýt</div>
+          <h2 class="module-title">8. Bộ 18 Câu Hỏi Phỏng Vấn (Flashcard Q&amp;A)</h2>
+        </div>
+        <div class="module-chevron">+</div>
+      </button>
+      <div class="module-body">
+        <div class="qa-stats" id="qaStats">Tiến độ ôn tập: 0 / 18 câu đã thuộc</div>
+
+        <h3>Phần A: Kỹ thuật Backend theo JD Alta (12 câu)</h3>
+
+        <div class="qa-item" data-id="q1">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">1. Phân biệt IEnumerable và IQueryable trong C# / EF Core?</button>
+          <div class="qa-a">
+            <code>IEnumerable</code> lọc dữ liệu trên <strong>RAM của app</strong> (kéo hết bảng về rồi mới lọc). <code>IQueryable</code> dịch biểu thức LINQ thành câu <strong>SQL</strong> để lọc ngay tại Database Server rồi mới trả kết quả về. Với EF Core, nên giữ <code>IQueryable</code> để <code>Where</code>, <code>OrderBy</code>, phân trang trước khi gọi <code>ToListAsync()</code>.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q2">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">2. Transient, Scoped và Singleton khác nhau thế nào? Lỗi Captive Dependency là gì?</button>
+          <div class="qa-a">
+            <strong>Transient</strong>: tạo mới mỗi lần inject. <strong>Scoped</strong>: tạo 1 lần cho mỗi HTTP Request (dùng cho <code>DbContext</code>). <strong>Singleton</strong>: 1 lần cho cả vòng đời app. Nếu inject <code>Scoped</code> vào <code>Singleton</code> sẽ bị lỗi <strong>Captive Dependency</strong> vì <code>DbContext</code> bị giữ sống mãi, gây memory leak và xung đột thread.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q3">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">3. Tại sao không nên dùng .Result hoặc .Wait() khi gọi hàm async trong ASP.NET?</button>
+          <div class="qa-a">
+            Vì nó chặn (block) Thread hiện tại ngồi chờ kết quả thay vì trả Thread về Pool, làm giảm khả năng chịu tải (Thread Pool Starvation) và dễ gây <strong>Deadlock</strong> nếu có SynchronizationContext. Luôn dùng <code>await</code> từ trên xuống dưới (async all the way).
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q4">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">4. Phân biệt Abstract Class và Interface trong C#?</button>
+          <div class="qa-a">
+            <strong>Abstract Class</strong> thể hiện quan hệ "Is-A", có thể chứa field, constructor, code xử lý sẵn, nhưng 1 class chỉ kế thừa được 1 abstract class. <strong>Interface</strong> thể hiện khả năng "Can-Do" (contract), 1 class có thể implement nhiều interface cùng lúc — rất tiện cho Dependency Injection.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q5">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">5. Giải thích nguyên lý Dependency Inversion (D trong SOLID)?</button>
+          <div class="qa-a">
+            Module cấp cao (Business Service) không nên phụ thuộc trực tiếp vào module cấp thấp (SqlRepository), mà cả hai cùng phụ thuộc vào Abstraction (<code>IRepository</code>). Nhờ vậy khi đổi DB hoặc viết Unit Test chỉ cần truyền implementation khác vào qua DI mà không phải sửa code Service.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q6">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">6. Phân biệt PUT và PATCH? Idempotent nghĩa là gì?</button>
+          <div class="qa-a">
+            <strong>PUT</strong> cập nhật toàn bộ tài nguyên (gửi thiếu field có thể bị ghi đè null). <strong>PATCH</strong> chỉ cập nhật một phần tài nguyên. <strong>Idempotent</strong> nghĩa là gọi cùng 1 request 1 lần hay nhiều lần đều cho ra kết quả trạng thái hệ thống giống nhau (GET, PUT, DELETE có tính chất này; POST thì không).
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q7">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">7. Khi viết API kết nối hệ thống khác trong .NET, tại sao phải dùng IHttpClientFactory?</button>
+          <div class="qa-a">
+            Nếu tạo <code>new HttpClient()</code> liên tục rồi dispose, socket ở hệ điều hành vẫn nằm trạng thái <code>TIME_WAIT</code> dẫn đến cạn kiệt cổng mạng (<strong>Socket Exhaustion</strong>). <code>IHttpClientFactory</code> quản lý và tái sử dụng <code>HttpMessageHandler</code> pool an toàn, đồng thời dễ gắn Retry/Timeout.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q8">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">8. Index trong SQL là gì? Dùng nhiều Index có tốt không?</button>
+          <div class="qa-a">
+            Index (thường dùng cây B-Tree) giúp câu lệnh <code>SELECT</code> / <code>WHERE</code> / <code>JOIN</code> tìm dữ liệu cực nhanh mà không cần quét cả bảng. Tuy nhiên không nên đánh bừa bãi vì mỗi lần <code>INSERT / UPDATE / DELETE</code>, DB phải cập nhật lại toàn bộ cây Index &rarr; làm chậm thao tác ghi và tốn dung lượng đĩa.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q9">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">9. Lỗi N+1 Query trong EF Core là gì và cách khắc phục?</button>
+          <div class="qa-a">
+            Là khi lấy danh sách N bản ghi cha (1 query), sau đó trong vòng lặp lại truy vấn con cho từng bản ghi (N query), gây 1+N lần gọi DB. Khắc phục bằng Eager Loading (<code>.Include()</code>) hoặc tốt nhất là dùng <strong>Projection <code>.Select()</code></strong> sang DTO để SQL chỉ JOIN và lấy đúng cột cần thiết.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q10">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">10. Khi nào nên dùng NoSQL thay cho hoặc kết hợp với SQL?</button>
+          <div class="qa-a">
+            Dùng SQL khi cần quan hệ chặt chẽ, JOIN nhiều, giao dịch ACID (đơn hàng, tài chính). Kết hợp NoSQL khi cần: tốc độ đọc/ghi siêu nhanh ở RAM (<strong>Redis</strong> làm cache, session, rate limit), dữ liệu JSON cấu trúc linh hoạt/log lớn (<strong>MongoDB</strong>), hoặc tìm kiếm ngữ nghĩa AI (<strong>Qdrant/Pinecone</strong>).
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q11">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">11. Phân biệt 401 vs 403? Vì sao không được lưu thông tin mật trong Payload của JWT?</button>
+          <div class="qa-a">
+            <strong>401 Unauthorized</strong>: Chưa xác thực (chưa đăng nhập hoặc token sai/hết hạn). <strong>403 Forbidden</strong>: Đã đăng nhập nhưng không đủ quyền. Payload của JWT chỉ mã hóa Base64Url chứ <strong>không mã hóa bảo mật</strong>, ai cũng decode đọc được nên không được chứa mật khẩu hay bí mật.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q12">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">12. Làm sao chống SQL Injection và bảo vệ mật khẩu trong DB?</button>
+          <div class="qa-a">
+            Chống SQL Injection bằng <strong>Parameterized Query</strong> hoặc <strong>EF Core LINQ</strong> (tuyệt đối không cộng chuỗi SQL từ input người dùng). Bảo vệ mật khẩu bằng cách băm một chiều kèm <strong>Salt</strong> với thuật toán chậm như <code>BCrypt</code>, <code>Argon2</code> hoặc <code>PBKDF2</code>.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <h3>Phần B: Câu hỏi về CV Junior của bạn (6 câu)</h3>
+
+        <div class="qa-item" data-id="q13">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">13. Ở Katsura Vietnam, bạn làm phần Backend nào cho các màn hình AG-Grid và SpreadJS?</button>
+          <div class="qa-a">
+            Mình viết API bằng <code>C# / .NET Core</code> kết nối <code>MSSQL Server</code> để cung cấp dữ liệu JSON cho lưới dữ liệu lớn (hỗ trợ phân trang, filter, sort phía server). Khi người dùng chỉnh sửa hàng loạt trên SpreadJS và lưu, Backend nhận mảng dữ liệu, validate và cập nhật vào DB trong <strong>SQL Transaction</strong> để đảm bảo toàn vẹn số liệu Gas/LPG.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q14">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">14. Với ActiveReports ở Katsura, vai trò của SQL và Backend là gì?</button>
+          <div class="qa-a">
+            ActiveReports cần nguồn dữ liệu chính xác để render hóa đơn/báo cáo cho khách hàng Nhật. Backend chịu trách nhiệm truy vấn, JOIN nhiều bảng, tính toán tổng hợp (<code>GROUP BY</code>, <code>SUM</code>) từ <code>MSSQL Server</code> và format đúng DTO/Dataset trước khi đẩy sang bộ xuất báo cáo.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q15">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">15. Làm việc với khách hàng Nhật (Katsura) rèn cho bạn thói quen gì khi code Backend?</button>
+          <div class="qa-a">
+            Quản lý task chặt chẽ qua <strong>Backlog</strong>, giữ <strong>Git</strong> branch/commit sạch sẽ, chú trọng kiểm tra kỹ các trường hợp biên (null, số âm, làm tròn tiền/sản lượng gas) và viết code rõ ràng dễ bảo trì theo chuẩn team offshore.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q16">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">16. Dự án Poseidon của bạn dùng cả MSSQL/SQLite và Qdrant/Pinecone để làm gì?</button>
+          <div class="qa-a">
+            Mình tách bạch theo đúng bản chất dữ liệu: <strong>MSSQL / SQLite</strong> (SQL) lưu dữ liệu có cấu trúc như cấu hình hệ thống, lịch sử chạy, trạng thái job; còn <strong>Qdrant / Pinecone</strong> (NoSQL Vector DB) lưu vector embedding để tìm kiếm ngữ nghĩa (RAG) cho AI Agent.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q17">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">17. Semantic Kernel trong .NET 9 ở dự án Poseidon đóng vai trò gì?</button>
+          <div class="qa-a">
+            Semantic Kernel là SDK của Microsoft cho .NET giúp kết nối ứng dụng .NET với các mô hình LLM (OpenAI, Gemini), quản lý prompt, bộ nhớ ngữ cảnh (memory/RAG) và gọi các hàm C# như plugin một cách có cấu trúc, dễ bảo trì thay vì tự nối chuỗi HTTP rời rạc.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="qa-item" data-id="q18">
+          <button type="button" class="qa-q" onclick="toggleQA(this)">18. Vì sao bạn ứng tuyển vị trí Backend tại Alta khi CV có cả Frontend (Angular/React) và AI?</button>
+          <div class="qa-a">
+            Thế mạnh cốt lõi và định hướng lâu dài của mình vẫn là <strong>C# / .NET và SQL</strong> (đã làm thực tế ở Katsura và nâng cấp lên .NET 9 ở Poseidon). Việc biết thêm Frontend giúp mình thiết kế API thân thiện cho đội FE/Mobile, còn kinh nghiệm R&amp;D AI &amp; NoSQL giúp mình sẵn sàng nghiên cứu giải pháp mới để tối ưu hệ thống cho công ty.
+            <br /><button type="button" class="qa-master-btn" onclick="toggleMaster(this)">Đánh dấu đã thuộc</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Chúc bạn ôn tập hiệu quả trên xe buýt và phỏng vấn thật tự tin tại Alta!
+    </p>
+  </div>
+
+  <!-- Bottom Thumb Navigation for 1-handed iPhone 6 bus reading -->
+  <nav class="bottom-thumb-nav" aria-label="Điều hướng nhanh">
+    <button type="button" class="thumb-btn" onclick="jumpToModule('m1')">1. .NET</button>
+    <button type="button" class="thumb-btn" onclick="jumpToModule('m4')">4. SQL</button>
+    <button type="button" class="thumb-btn thumb-btn-accent" onclick="jumpToModule('m7')">7. CV &amp; Nói</button>
+    <button type="button" class="thumb-btn" onclick="jumpToModule('m8')">8. 18 Q&amp;A</button>
+  </nav>
+
+  <script>
+    var STORAGE_KEY = 'alta_backend_qa_mastered_v1';
+
+    function loadMastered() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        return JSON.parse(raw) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveMastered(map) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {
+        // Ignore storage errors in private mode
+      }
+    }
+
+    function updateStats() {
+      var items = document.querySelectorAll('.qa-item');
+      var count = 0;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].className.indexOf('mastered') !== -1) count++;
+      }
+      var el = document.getElementById('qaStats');
+      if (el) {
+        el.innerHTML = 'Tiến độ ôn tập: ' + count + ' / ' + items.length + ' câu đã thuộc';
+      }
+    }
+
+    function initMastered() {
+      var map = loadMastered();
+      var items = document.querySelectorAll('.qa-item');
+      for (var i = 0; i < items.length; i++) {
+        var id = items[i].getAttribute('data-id');
+        if (id && map[id]) {
+          if (items[i].className.indexOf('mastered') === -1) {
+            items[i].className += ' mastered';
+          }
+          var btn = items[i].querySelector('.qa-master-btn');
+          if (btn) btn.innerHTML = 'Đã thuộc ✓';
+        }
+      }
+      updateStats();
+    }
+
+    function toggleMaster(btn) {
+      var item = btn.parentNode.parentNode;
+      var id = item.getAttribute('data-id');
+      var map = loadMastered();
+      if (item.className.indexOf('mastered') !== -1) {
+        item.className = item.className.replace(' mastered', '');
+        btn.innerHTML = 'Đánh dấu đã thuộc';
+        if (id) delete map[id];
+      } else {
+        item.className += ' mastered';
+        btn.innerHTML = 'Đã thuộc ✓';
+        if (id) map[id] = true;
+      }
+      saveMastered(map);
+      updateStats();
+    }
+
+    function syncChevrons() {
+      var modules = document.querySelectorAll('.module');
+      for (var i = 0; i < modules.length; i++) {
+        var isOpen = modules[i].className.indexOf('open') !== -1;
+        modules[i].querySelector('.module-chevron').innerHTML = isOpen ? '−' : '+';
+      }
+    }
+
+    function toggleModule(btn) {
+      var mod = btn.parentNode;
+      if (mod.className.indexOf('open') !== -1) {
+        mod.className = mod.className.replace(' open', '');
+        btn.querySelector('.module-chevron').innerHTML = '+';
+      } else {
+        mod.className += ' open';
+        btn.querySelector('.module-chevron').innerHTML = '−';
+      }
+    }
+
+    function toggleQA(btn) {
+      var item = btn.parentNode;
+      if (item.className.indexOf('open') !== -1) {
+        item.className = item.className.replace(' open', '');
+      } else {
+        item.className += ' open';
+      }
+    }
+
+    var toggleAllBtn = document.getElementById('toggleAllBtn');
+    var allExpanded = false;
+    toggleAllBtn.addEventListener('click', function () {
+      var modules = document.querySelectorAll('.module');
+      allExpanded = !allExpanded;
+      for (var i = 0; i < modules.length; i++) {
+        var mod = modules[i];
+        var chev = mod.querySelector('.module-chevron');
+        if (allExpanded) {
+          if (mod.className.indexOf('open') === -1) mod.className += ' open';
+          chev.innerHTML = '−';
+        } else {
+          mod.className = mod.className.replace(' open', '');
+          chev.innerHTML = '+';
+        }
+      }
+      toggleAllBtn.innerHTML = allExpanded ? 'Thu gọn' : 'Mở hết';
+    });
+
+    var themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', function () {
+      if (document.body.className.indexOf('dark') !== -1) {
+        document.body.className = document.body.className.replace('dark', '').trim();
+        themeBtn.innerHTML = 'Tối';
+      } else {
+        document.body.className = (document.body.className + ' dark').trim();
+        themeBtn.innerHTML = 'Sáng';
+      }
+    });
+
+    var currentFontSize = 16;
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(20, Math.max(13, currentFontSize + delta));
+      document.documentElement.style.fontSize = currentFontSize + 'px';
+    }
+
+    function jumpToModule(modId) {
+      var targetMod = document.getElementById(modId);
+      if (!targetMod) return;
+      if (targetMod.className.indexOf('open') === -1) {
+        targetMod.className += ' open';
+        targetMod.querySelector('.module-chevron').innerHTML = '−';
+      }
+      targetMod.scrollIntoView(true);
+    }
+
+    var tocLinks = document.querySelectorAll('.toc-list a');
+    for (var j = 0; j < tocLinks.length; j++) {
+      tocLinks[j].addEventListener('click', function () {
+        var targetId = this.getAttribute('href').replace('#', '');
+        var targetMod = document.getElementById(targetId);
+        if (targetMod && targetMod.className.indexOf('open') === -1) {
+          targetMod.className += ' open';
+          targetMod.querySelector('.module-chevron').innerHTML = '−';
+        }
+      });
+    }
+
+    window.addEventListener('scroll', function () {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+    });
+
+    syncChevrons();
+    initMastered();
+  </script>
+</body>
+</html>
